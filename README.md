@@ -1,6 +1,6 @@
 # FlowerInsight AI
 
-**Klasifikasi Bunga Cerdas Menggunakan ResNet50, MobileNetV2, dan Grad-CAM**
+**FlowerInsight AI: Intelligent Flower Classification Using ResNet50, MobileNetV2, and Grad-CAM**
 
 FlowerInsight AI adalah proyek klasifikasi gambar berbasis web untuk mengenali kategori bunga menggunakan dataset **Oxford Flowers 102**. Proyek ini dikembangkan untuk memenuhi tugas Ujian Akhir Praktikum/Machine Learning.
 
@@ -111,14 +111,6 @@ Aplikasi berbasis Flask direncanakan memiliki fitur:
 ## Hasil Eksperimen
 
 Grafik pelatihan, tabel metrik, confusion matrix, dan contoh visualisasi Grad-CAM akan ditambahkan ke folder `results/` setelah eksperimen benar-benar dijalankan.
-
-## Tautan Demo
-
-**Belum tersedia.** Tautan aplikasi dapat dicantumkan di bagian ini setelah proses penerapan aplikasi (deployment) selesai.
-
-## Status Pengembangan
-
-Repositori ini masih dalam tahap persiapan awal. Pemeriksaan dataset, prapemrosesan, pelatihan model, evaluasi, Grad-CAM, dan penerapan aplikasi Flask masih perlu dikerjakan.
 
 ## Sumber Dataset
 
