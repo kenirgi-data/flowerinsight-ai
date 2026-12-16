@@ -8,15 +8,15 @@ venv/
 env/
 ENV/
 
-# Jupyter
+# Jupyter Notebook
 .ipynb_checkpoints/
 
-# Environment and secrets
+# Konfigurasi lingkungan dan informasi rahasia
 .env
 .env.*
 !.env.example
 
-# Dataset and generated artifacts
+# Dataset dan berkas hasil pengolahan
 data/
 dataset/102flowers/
 dataset/*.tgz
@@ -27,13 +27,13 @@ dataset/*.mat
 *.pkl
 *.joblib
 
-# Outputs
+# Hasil keluaran
 runs/
 logs/
 outputs/
 results/generated/
 
-# OS and IDE
+# Sistem operasi dan editor kode
 .DS_Store
 Thumbs.db
 .vscode/
