@@ -1,35 +1,37 @@
 # Dataset — Oxford Flowers 102
 
-## Official source
+## Sumber Resmi
 
-Oxford Flowers 102 is provided by the Visual Geometry Group (VGG), University of Oxford.
+Oxford Flowers 102 disediakan oleh Visual Geometry Group (VGG), University of Oxford.
 
-Official page: https://www.robots.ox.ac.uk/~vgg/data/flowers/102/
+Halaman resmi: https://www.robots.ox.ac.uk/~vgg/data/flowers/102/
 
-## Required files
+## Berkas yang Dibutuhkan
 
-Download these files from the official page:
+Unduh berkas berikut dari halaman resmi:
 
-1. `102flowers.tgz` — flower image archive.
-2. `imagelabels.mat` — image class labels.
-3. `setid.mat` — official training, validation, and test split identifiers.
+1. `102flowers.tgz` — arsip kumpulan gambar bunga.
+2. `imagelabels.mat` — label kategori untuk setiap gambar.
+3. `setid.mat` — identitas pembagian data pelatihan, validasi, dan pengujian resmi.
 
-Direct links:
+Tautan unduhan:
 
 - https://www.robots.ox.ac.uk/~vgg/data/flowers/102/102flowers.tgz
 - https://www.robots.ox.ac.uk/~vgg/data/flowers/102/imagelabels.mat
 - https://www.robots.ox.ac.uk/~vgg/data/flowers/102/setid.mat
 
-## Dataset facts
+## Informasi Dataset
 
-- Number of categories: 102.
-- Total images: 8,189.
-- The official page describes between 40 and 258 images per category.
-- The labels and split identifiers are supplied separately as MATLAB `.mat` files.
+- Jumlah kategori: 102.
+- Jumlah seluruh gambar: 8.189.
+- Halaman resmi menyebutkan terdapat 40 sampai 258 gambar pada setiap kategori.
+- Label dan identitas pembagian data disediakan secara terpisah dalam berkas MATLAB berekstensi `.mat`.
 
-## Suggested local layout
+## Rekomendasi Susunan Folder Lokal
 
-Keep downloaded data out of Git commits. A local working layout can be:
+Simpan data yang diunduh di komputer dan jangan memasukkan arsip dataset mentah ke dalam commit Git.
+
+Contoh susunan folder lokal:
 
 ```text
 dataset/
@@ -40,17 +42,17 @@ dataset/
     └── setid.mat
 ```
 
-The exact extracted folder layout may vary; inspect the archive before configuring notebook paths.
+Susunan folder hasil ekstraksi dapat berbeda. Periksa isi arsip sebelum menentukan lokasi data pada notebook.
 
-## Important experimental notes
+## Catatan Penting untuk Eksperimen
 
-- Verify image count, label count, class distribution, and image readability before training.
-- Confirm how the supplied split identifiers map to the images before using them.
-- Do not assume that the official split has a conventional 70/15/15 ratio.
-- If creating a new split, document the method and use the same split for both models.
-- Apply random data augmentation only to training data, not validation or test data.
-- Avoid placing duplicate or near-duplicate images across training, validation, and test partitions.
+- Periksa jumlah gambar, jumlah label, distribusi kategori, dan keterbacaan gambar sebelum pelatihan.
+- Pastikan identitas pembagian data yang disediakan sesuai dengan gambar yang digunakan.
+- Jangan menganggap pembagian data resmi memiliki rasio 70/15/15.
+- Jika membuat pembagian data baru, dokumentasikan metodenya dan gunakan pembagian yang sama untuk kedua model.
+- Terapkan augmentasi gambar secara acak hanya pada data pelatihan, bukan pada data validasi atau pengujian.
+- Hindari gambar duplikat atau gambar yang sangat mirip tersebar pada data pelatihan, validasi, dan pengujian.
 
-## Citation and usage
+## Sitasi dan Penggunaan
 
-Credit the Oxford Flowers 102 dataset and link to its official page in project reports and documentation. Review the official README and terms on the dataset website before redistribution or publication.
+Cantumkan kredit dataset Oxford Flowers 102 dan tautan halaman resminya dalam laporan serta dokumentasi proyek. Periksa berkas petunjuk dan ketentuan penggunaan pada situs resmi sebelum mendistribusikan atau memublikasikan data.
