@@ -1,4 +1,4 @@
-# Core data science
+# Pustaka inti pengolahan dan analisis data
 numpy
 pandas
 scipy
@@ -7,15 +7,15 @@ matplotlib
 seaborn
 Pillow
 
-# Deep learning
+# Pembelajaran mendalam
 tensorflow
 
-# Web application
+# Pengembangan aplikasi web
 Flask
 Werkzeug
 
-# Image processing
+# Pengolahan gambar
 opencv-python
 
-# Utilities
+# Pustaka pendukung
 tqdm
