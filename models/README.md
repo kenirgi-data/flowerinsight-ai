@@ -1,12 +1,13 @@
-# Model Artifacts
+# Berkas Model
 
-Trained model files will be stored locally during development and are not committed by default because they may be large.
+Berkas model yang telah dilatih akan disimpan secara lokal selama pengembangan dan secara bawaan tidak dimasukkan ke repositori karena ukurannya dapat sangat besar.
 
-After training, document:
-- Model architecture and source weights.
-- Input size and preprocessing.
-- Class-index mapping.
-- Training configuration and random seed.
-- Validation and test metrics.
+Setelah pelatihan selesai, dokumentasikan:
 
-If model files are published separately, add their verified download location here.
+- Arsitektur model dan sumber bobot awal.
+- Ukuran masukan dan tahapan prapemrosesan.
+- Pemetaan indeks kelas.
+- Konfigurasi pelatihan dan nilai random seed.
+- Metrik validasi dan pengujian.
+
+Jika berkas model dipublikasikan secara terpisah, cantumkan tautan unduhan yang sudah diverifikasi di sini.
