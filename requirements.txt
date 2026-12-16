@@ -1,0 +1,21 @@
+# Core data science
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+seaborn
+Pillow
+
+# Deep learning
+tensorflow
+
+# Web application
+Flask
+Werkzeug
+
+# Image processing
+opencv-python
+
+# Utilities
+tqdm
