@@ -1,10 +1,11 @@
-# Flask Application
+# Aplikasi Flask
 
-The FlowerInsight AI Flask application will be implemented in this directory.
+Folder ini disiapkan untuk pengembangan aplikasi web FlowerInsight AI menggunakan Flask.
 
-Planned components:
-- `app.py`: Flask routes and prediction endpoint.
-- `templates/`: HTML templates.
-- `static/`: CSS, JavaScript, and static assets.
+Komponen aplikasi yang direncanakan:
 
-The application is not implemented yet. Model paths and inference code will be added after model training and validation.
+- `app.py`: mengatur rute Flask dan layanan prediksi.
+- `templates/`: menyimpan templat halaman HTML.
+- `static/`: menyimpan berkas CSS, JavaScript, dan aset statis.
+
+Aplikasi belum diimplementasikan. Lokasi model dan kode inferensi akan ditambahkan setelah proses pelatihan serta validasi model selesai.
