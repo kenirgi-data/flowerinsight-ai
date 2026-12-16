@@ -1,5 +1,5 @@
-# Project Documentation
+# Dokumentasi Proyek
 
-This directory is reserved for project planning, methodology, experiment protocols, and final report materials.
+Folder ini digunakan untuk menyimpan perencanaan proyek, metodologi, protokol eksperimen, dan bahan penyusunan laporan akhir.
 
-Document dataset provenance, preprocessing decisions, split strategy, model configurations, evaluation procedures, limitations, and deployment details.
+Dokumentasikan asal dataset, keputusan prapemrosesan, strategi pembagian data, konfigurasi model, prosedur evaluasi, keterbatasan penelitian, serta rincian penerapan aplikasi.
