@@ -1,11 +1,11 @@
-# Experiment Notebooks
+# Notebook Eksperimen
 
-Planned notebook sequence:
+Rencana urutan notebook:
 
-1. `01_data_exploration.ipynb` — inspect dataset files, image counts, labels, class distribution, and image quality.
-2. `02_preprocessing.ipynb` — decode labels, create reproducible splits, resize images, and prepare input pipelines.
-3. `03_resnet50_training.ipynb` — train and evaluate ResNet50.
-4. `04_mobilenetv2_training.ipynb` — train and evaluate MobileNetV2.
-5. `05_model_comparison_gradcam.ipynb` — compare metrics and generate Grad-CAM explanations.
+1. `01_eksplorasi_data.ipynb` — memeriksa berkas dataset, jumlah gambar, label, distribusi kategori, dan kualitas gambar.
+2. `02_prapemrosesan.ipynb` — membaca label, membuat pembagian data yang dapat direproduksi, mengubah ukuran gambar, dan menyiapkan alur masukan data.
+3. `03_pelatihan_resnet50.ipynb` — melatih dan mengevaluasi ResNet50.
+4. `04_pelatihan_mobilenetv2.ipynb` — melatih dan mengevaluasi MobileNetV2.
+5. `05_perbandingan_model_gradcam.ipynb` — membandingkan metrik dan membuat penjelasan prediksi menggunakan Grad-CAM.
 
-Record random seeds, preprocessing choices, split identifiers, training settings, and actual results. Use the same split and comparable settings for both models.
+Catat nilai random seed, pilihan prapemrosesan, identitas pembagian data, pengaturan pelatihan, dan hasil eksperimen sebenarnya. Gunakan pembagian data yang sama serta pengaturan yang sebanding untuk kedua model.
