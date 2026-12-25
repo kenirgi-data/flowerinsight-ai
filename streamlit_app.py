@@ -574,6 +574,10 @@ st.markdown('<div class="topline"><span>Workspace / <b style="color:#dff8e8"> ' 
 
 models = load_models()
 
+def navigate_to(target):
+    # Callback runs before the next script rerun, so the radio state is safe to update here.
+    st.session_state["nav_choice"] = target
+
 def render_welcome():
     st.markdown("""
     <div class="welcome-wrap">
@@ -600,9 +604,13 @@ def render_welcome():
         for col,(icon,title,desc,target) in zip(cols,choices[row_start:row_start+3]):
             with col:
                 st.markdown(f'<div class="choice-card"><div class="choice-icon">{icon}</div><div class="choice-title">{title}</div><div class="choice-copy">{desc}</div></div>',unsafe_allow_html=True)
-                if st.button("Mulai jelajahi →",key="welcome_"+target,use_container_width=True):
-                    st.session_state["nav_choice"]=target
-                    st.rerun()
+                st.button(
+                    "Mulai jelajahi →",
+                    key="welcome_"+target,
+                    use_container_width=True,
+                    on_click=navigate_to,
+                    args=(target,)
+                )
 
 def render_dashboard():
     st.markdown("""
