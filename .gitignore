@@ -1,14 +1,40 @@
+# Python
 __pycache__/
 *.py[cod]
+*$py.class
+.Python
 .venv/
 venv/
-.env
+env/
+ENV/
+
+# Jupyter Notebook
 .ipynb_checkpoints/
-dataset/OxfordFlowers102/jpg/
-dataset/OxfordFlowers102/*.tgz
-dataset/OxfordFlowers102/*.mat
-models/*.keras
-models/*.h5
-results/*.csv
-results/*.png
-results/*.json
+
+# Konfigurasi lingkungan dan informasi rahasia
+.env
+.env.*
+!.env.example
+
+# Dataset dan berkas hasil pengolahan
+data/
+dataset/102flowers/
+dataset/*.tgz
+dataset/*.mat
+*.h5
+*.keras
+*.weights.h5
+*.pkl
+*.joblib
+
+# Hasil keluaran
+runs/
+logs/
+outputs/
+results/generated/
+
+# Sistem operasi dan editor kode
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

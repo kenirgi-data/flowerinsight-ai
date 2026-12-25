@@ -1,10 +1,21 @@
+# Pustaka inti pengolahan dan analisis data
 numpy
 pandas
 scipy
-matplotlib
-Pillow
 scikit-learn
+matplotlib
+seaborn
+Pillow
+
+# Pembelajaran mendalam
 tensorflow
+
+# Pengembangan aplikasi web
 Flask
 Werkzeug
+
+# Pengolahan gambar
+opencv-python
+
+# Pustaka pendukung
 tqdm

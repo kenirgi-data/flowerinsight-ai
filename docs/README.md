@@ -1,3 +1,5 @@
-# Dokumentasi
+# Dokumentasi Proyek
 
-Simpan dokumentasi metode, konfigurasi eksperimen, dan panduan penggunaan proyek di folder ini.\n
+Folder ini digunakan untuk menyimpan perencanaan proyek, metodologi, protokol eksperimen, dan bahan penyusunan laporan akhir.
+
+Dokumentasikan asal dataset, keputusan prapemrosesan, strategi pembagian data, konfigurasi model, prosedur evaluasi, keterbatasan penelitian, serta rincian penerapan aplikasi.
