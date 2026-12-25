@@ -1,0 +1,6 @@
+Letakkan folder jpg serta imagelabels.mat dan setid.mat di folder ini.
+Contoh:
+OxfordFlowers102/
+  jpg/
+  imagelabels.mat
+  setid.mat

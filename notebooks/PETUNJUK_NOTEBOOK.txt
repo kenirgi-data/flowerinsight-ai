@@ -1,0 +1,1 @@
+Untuk saat ini jalankan skrip Python di folder src secara berurutan dari terminal VS Code. Notebook 01_eksplorasi_data.ipynb yang sudah dibuat tetap boleh dipakai sebagai catatan EDA. Jangan menghapus notebook tersebut.
