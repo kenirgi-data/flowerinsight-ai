@@ -3,9 +3,11 @@ from pathlib import Path
 import sys
 import uuid
 import traceback
+import os
 
 import numpy as np
 import tensorflow as tf
+from huggingface_hub import hf_hub_download
 
 from flask import Flask, render_template, request, url_for
 from PIL import Image, UnidentifiedImageError
@@ -19,6 +21,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 MODEL_DIR = ROOT / "models"
 SRC_DIR = ROOT / "src"
+
+# Model disimpan di Hugging Face agar tidak perlu dimasukkan ke GitHub.
+HF_MODEL_REPO = "Kenirgi/flowerinsight-models"
 
 APP_DIR = Path(__file__).resolve().parent
 
@@ -65,16 +70,22 @@ except Exception as exc:
 # 4. LOAD DEEP LEARNING MODELS
 # =====================================================
 
-def load_optional(model_path, model_name):
-
-    if not model_path.exists():
-
-        print(f"[WARNING] Model {model_name} tidak ditemukan.")
-        print("Lokasi:", model_path)
-
-        return None
+def load_optional(model_filename, model_name):
 
     try:
+
+        local_model_path = MODEL_DIR / model_filename
+
+        if local_model_path.exists():
+            model_path = local_model_path
+            print(f"[INFO] Menggunakan model lokal: {model_path}")
+        else:
+            print(f"[DOWNLOAD] Mengunduh {model_name} dari Hugging Face...")
+            model_path = hf_hub_download(
+                repo_id=HF_MODEL_REPO,
+                filename=model_filename,
+                repo_type="model"
+            )
 
         print(f"[LOADING] Memuat {model_name}...")
 
@@ -105,12 +116,12 @@ print("Memuat model Deep Learning...\n")
 models = {
 
     "ResNet50": load_optional(
-        MODEL_DIR / "resnet50.keras",
+        "resnet50.keras",
         "ResNet50"
     ),
 
     "MobileNetV2": load_optional(
-        MODEL_DIR / "mobilenetv2.keras",
+        "mobilenetv2.keras",
         "MobileNetV2"
     )
 
@@ -467,9 +478,9 @@ if __name__ == "__main__":
 
     app.run(
 
-        host="127.0.0.1",
+        host="0.0.0.0",
 
-        port=5000,
+        port=int(os.environ.get("PORT", 5000)),
 
         debug=False,
 

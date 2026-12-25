@@ -1,3 +1,4 @@
+
 # Pustaka inti pengolahan dan analisis data
 numpy
 pandas
@@ -13,12 +14,12 @@ tensorflow
 # Pengembangan aplikasi web
 Flask
 Werkzeug
+streamlit
+gunicorn
 
 # Pengolahan gambar
 opencv-python
 
 # Pustaka pendukung
 tqdm
-
-streamlit
 huggingface_hub
