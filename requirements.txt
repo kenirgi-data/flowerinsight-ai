@@ -19,3 +19,6 @@ opencv-python
 
 # Pustaka pendukung
 tqdm
+
+streamlit
+huggingface_hub
