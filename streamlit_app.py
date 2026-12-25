@@ -469,193 +469,221 @@ def generate_gradcam(image, model):
 
 
 # =====================================================
-# TAMPILAN UTAMA
+# SIDEBAR + NAVIGASI
 # =====================================================
 
 st.markdown("""
-<div class="hero">
-  <div class="hero-kicker">Botanical intelligence · Deep learning</div>
-  <div class="hero-title">FlowerInsight AI</div>
-  <div class="hero-copy">
-    Kenali keindahan 102 kategori bunga dengan kecerdasan buatan.
-    Bandingkan prediksi ResNet50 dan MobileNetV2, lalu jelajahi
-    area perhatian model melalui visualisasi Grad-CAM.
-  </div>
-  <div class="hero-pill">✿ Oxford Flowers 102 &nbsp;·&nbsp; 2 AI Models &nbsp;·&nbsp; Explainable AI</div>
-</div>
+<style>
+/* Dark intelligence-platform visual system */
+:root{--bg:#06140f;--panel:#0b2119;--panel2:#102b20;--line:rgba(125,190,153,.15);--neon:#42e6a0;--muted:#8ba99a;}
+.stApp{background:radial-gradient(ellipse at 72% 0%,#123e2b 0%,#071b13 42%,#04100c 100%) !important;color:#e8f5ed !important;font-family:'DM Sans',sans-serif;}
+[data-testid="stHeader"]{background:rgba(4,17,12,.88)!important;backdrop-filter:blur(16px);}
+[data-testid="stMainBlockContainer"]{max-width:1500px;padding:1.7rem 3rem 3rem;}
+[data-testid="stSidebar"]{background:linear-gradient(180deg,#06140f,#081c14 65%,#06140f)!important;border-right:1px solid rgba(91,183,132,.16);}
+[data-testid="stSidebar"] *{color:#dcefe3;}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p{color:#8ba99a;}
+[data-testid="stSidebar"] [data-testid="stRadio"] label{padding:.65rem .8rem;border-radius:11px;margin:.12rem 0;background:transparent;transition:.25s;}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover{background:rgba(49,196,128,.13);}
+[data-testid="stSidebar"] [data-testid="stRadio"] label p{font-weight:600;font-size:.9rem;}
+h1,h2,h3{color:#effff4!important;letter-spacing:-.4px;}
+p,span,label,.stCaption{color:#b3c9bc;}
+[data-testid="stMetric"]{background:linear-gradient(145deg,rgba(15,43,31,.96),rgba(8,29,21,.96));border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.35rem;box-shadow:0 14px 35px rgba(0,0,0,.18);transition:.3s;animation:cardIn .6s both;}
+[data-testid="stMetric"]:hover{transform:translateY(-5px);border-color:rgba(66,230,160,.45);box-shadow:0 16px 38px rgba(0,0,0,.28);}
+[data-testid="stMetricLabel"]{color:#8ba99a!important;font-size:.76rem;text-transform:uppercase;letter-spacing:.8px;}
+[data-testid="stMetricValue"]{color:#effff4!important;font-size:2rem;font-weight:800;}
+.stButton>button{background:linear-gradient(110deg,#087a50,#16b879)!important;color:#effff4!important;border:1px solid rgba(86,237,167,.25)!important;border-radius:12px!important;font-weight:700;transition:.25s;box-shadow:0 8px 22px rgba(0,160,97,.13);}
+.stButton>button:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,200,120,.25);border-color:#42e6a0!important;}
+[data-testid="stFileUploader"]{background:rgba(10,34,24,.8);border:1px dashed rgba(66,230,160,.42);border-radius:16px;padding:1rem;}
+[data-testid="stFileUploader"] section{background:transparent;}
+[data-testid="stImage"] img{border-radius:15px;border:1px solid rgba(100,200,145,.18);}
+[data-testid="stProgress"]>div>div{background:linear-gradient(90deg,#0e9b67,#42e6a0)!important;}
+[data-testid="stProgress"]>div{background:#183a2a!important;}
+[data-testid="stAlert"]{background:#10291e;border:1px solid var(--line);border-radius:13px;}
+hr{border-color:rgba(125,190,153,.13)!important;}
+.brand-lockup{display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:800;color:#f1fff6;padding:.5rem 0 1.6rem;}
+.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#16d18a,#087b50);box-shadow:0 0 24px rgba(36,226,145,.2);font-size:1.25rem;}
+.side-label{font-size:.67rem;letter-spacing:2px;font-weight:800;color:#688878!important;margin:1.2rem 0 .4rem;}
+.side-foot{font-size:.72rem;color:#6f8d7d;line-height:1.8;border-top:1px solid var(--line);padding-top:1rem;margin-top:2rem;}
+.topline{display:flex;justify-content:space-between;align-items:center;color:#8ba99a;font-size:.78rem;margin:.1rem 0 2.4rem;}
+.online{border:1px solid rgba(66,230,160,.25);background:rgba(22,184,121,.09);color:#53e9a5;padding:.45rem .8rem;border-radius:30px;font-size:.7rem;font-weight:800;letter-spacing:.6px;}
+.page-hero{padding:1.1rem 0 1.5rem;animation:fadeIn .7s both;}
+.kicker{color:#45e4a0!important;font-size:.72rem;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;}
+.headline{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2.3rem,4.6vw,3.65rem);font-weight:700;line-height:1.1;color:#f0fff5;margin:.7rem 0;}
+.headline span{color:#43e7a1;}
+.subline{color:#91aa9b;font-size:.94rem;line-height:1.7;max-width:720px;}
+.panel{height:100%;background:linear-gradient(145deg,rgba(14,39,28,.96),rgba(8,25,18,.97));border:1px solid var(--line);border-radius:18px;padding:1.25rem 1.35rem;box-shadow:0 14px 35px rgba(0,0,0,.16);animation:cardIn .65s both;}
+.panel-title{color:#eaf8ef;font-weight:800;font-size:.98rem;margin-bottom:.9rem;}
+.panel-muted{color:#7f9b8b;font-size:.75rem;line-height:1.7;}
+.panel-value{font-size:1.75rem;color:#effff4;font-weight:800;margin:.35rem 0;}
+.green{color:#48e4a1!important;}
+.status{float:right;color:#4ce6a2;font-size:.72rem;font-weight:800;}
+.feature-row{display:flex;justify-content:space-between;gap:12px;padding:.9rem 0;border-bottom:1px solid rgba(125,190,153,.1);}
+.feature-row:last-child{border:0;}
+.feature-name{color:#d9eee1;font-weight:700;font-size:.85rem;}
+.feature-detail{color:#7e9c8b;font-size:.72rem;margin-top:.3rem;}
+.upload-panel{background:linear-gradient(145deg,rgba(11,43,29,.95),rgba(8,27,20,.98));border:1px solid rgba(66,230,160,.2);border-radius:20px;padding:1.2rem;}
+.result-banner{padding:1rem 1.2rem;border:1px solid rgba(66,230,160,.28);background:linear-gradient(100deg,rgba(8,119,76,.24),rgba(19,177,112,.12));border-radius:14px;color:#eafff1;font-weight:800;animation:successIn .6s both;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes successIn{0%{opacity:0;transform:scale(.96)}70%{transform:scale(1.015)}100%{opacity:1;transform:scale(1)}}
+@media(max-width:800px){[data-testid="stMainBlockContainer"]{padding:1rem 1rem 2rem}.headline{font-size:2.2rem}}
+</style>
 """, unsafe_allow_html=True)
 
-st.markdown("""
-<div class="model-menu">
-  <strong>✿ JELAJAHI TEKNOLOGI FLOWERINSIGHT</strong><br>
-  <span style="color:#d5f2dc;font-size:.9rem">Pilih salah satu teknologi untuk membaca fungsi dan perannya dalam aplikasi.</span>
-</div>
-""", unsafe_allow_html=True)
+with st.sidebar:
+    st.markdown('<div class="brand-lockup"><span class="brand-mark">✿</span> FlowerInsight AI</div>', unsafe_allow_html=True)
+    st.markdown('<div class="side-label">WORKSPACE</div>', unsafe_allow_html=True)
+    page = st.radio(
+        "Workspace",
+        ["Dashboard", "Flower Recognition", "Model Analysis"],
+        label_visibility="collapsed"
+    )
+    st.markdown('<div class="side-label">INTELLIGENCE</div>', unsafe_allow_html=True)
+    tech_page = st.radio(
+        "Intelligence",
+        ["ResNet50", "MobileNetV2", "Explainable AI"],
+        label_visibility="collapsed"
+    )
+    st.markdown("""
+    <div class="side-foot">
+      <b style="color:#b9e8cf">FLOWERINSIGHT AI</b><br>
+      Oxford Flowers 102 Dataset<br>
+      Deep Learning Intelligence Platform<br><br>
+      © 2026 FlowerInsight AI
+    </div>
+    """, unsafe_allow_html=True)
 
-if "active_technology" not in st.session_state:
-    st.session_state.active_technology = ""
-
-menu1, menu2, menu3 = st.columns(3)
-with menu1:
-    if st.button("🌿 ResNet50", use_container_width=True):
-        st.session_state.active_technology = "ResNet50"
-with menu2:
-    if st.button("🍃 MobileNetV2", use_container_width=True):
-        st.session_state.active_technology = "MobileNetV2"
-with menu3:
-    if st.button("✨ Grad-CAM", use_container_width=True):
-        st.session_state.active_technology = "Grad-CAM"
-
-technology_info = {
-    "ResNet50": ("ResNet50 — Model klasifikasi utama", "ResNet50 adalah arsitektur Convolutional Neural Network (CNN) dengan 50 lapisan. Residual connections membantu aliran informasi dan gradien selama pelatihan. Dalam FlowerInsight AI, model ini digunakan untuk memprediksi kategori bunga dari gambar."),
-    "MobileNetV2": ("MobileNetV2 — Model ringan pembanding", "MobileNetV2 adalah arsitektur CNN yang dirancang lebih efisien dan ringan. Model ini menggunakan depthwise separable convolution dan inverted residual blocks sehingga cocok sebagai pembanding ResNet50 dari sisi performa klasifikasi dan efisiensi."),
-    "Grad-CAM": ("Grad-CAM — Explainable AI", "Grad-CAM (Gradient-weighted Class Activation Mapping) membuat heatmap untuk menunjukkan area gambar yang paling berpengaruh terhadap prediksi model. Warna yang lebih menonjol menunjukkan area yang mendapat perhatian lebih besar, bukan penanda bahwa seluruh objek telah dipahami model.")
-}
-
-if st.session_state.active_technology:
-    title, description = technology_info[st.session_state.active_technology]
-    st.markdown(f'<div class="info-card"><h3>{title}</h3><p>{description}</p></div>', unsafe_allow_html=True)
-
-st.markdown('<div class="section-heading">✦ Ringkasan sistem</div>', unsafe_allow_html=True)
+st.markdown('<div class="topline"><span>Workspace / <b style="color:#dff8e8"> ' + page + ' </b></span><span class="online">● &nbsp; AI SYSTEM ONLINE</span></div>', unsafe_allow_html=True)
 
 models = load_models()
 
-col1, col2 = st.columns(2)
+def render_dashboard():
+    st.markdown("""
+    <div class="page-hero">
+      <div class="kicker">✦ DEEP LEARNING · COMPUTER VISION · XAI</div>
+      <div class="headline">Discover the<br><span>Intelligence of Flowers.</span></div>
+      <div class="subline">Platform klasifikasi bunga berbasis Artificial Intelligence. Analisis gambar menggunakan ResNet50 dan MobileNetV2 dengan pendekatan Explainable AI.</div>
+    </div>
+    """, unsafe_allow_html=True)
 
-with col1:
-    st.metric("Jumlah Kategori", "102")
+    m1,m2,m3 = st.columns(3)
+    with m1:
+        st.markdown('<div class="panel"><div class="panel-muted">DATASET COLLECTION</div><div class="panel-value">8,189</div><div class="green" style="font-size:.75rem">● Image Samples</div></div>',unsafe_allow_html=True)
+    with m2:
+        st.markdown('<div class="panel"><div class="panel-muted">FLOWER CATEGORIES</div><div class="panel-value">102</div><div class="green" style="font-size:.75rem">● Classification Classes</div></div>',unsafe_allow_html=True)
+    with m3:
+        st.markdown('<div class="panel"><div class="panel-muted">DEEP LEARNING MODELS</div><div class="panel-value">02</div><div class="green" style="font-size:.75rem">● ResNet50 + MobileNetV2</div></div>',unsafe_allow_html=True)
 
-with col2:
-    st.metric("Model Deep Learning", "2")
+    st.write("")
+    left,right = st.columns([1.25,1])
+    with left:
+        st.markdown("""
+        <div class="panel">
+          <div class="panel-title">✿ Flower Recognition <span class="status">IMAGE ANALYSIS</span></div>
+          <div class="panel-muted">Unggah gambar bunga pada menu Flower Recognition untuk memulai klasifikasi menggunakan dua model AI.</div>
+          <div style="height:18px"></div>
+          <div style="border:1px dashed rgba(66,230,160,.32);border-radius:14px;padding:2rem;text-align:center;background:rgba(24,110,72,.08)">
+            <div style="font-size:2.4rem">🌸</div>
+            <div style="color:#dff8e8;font-weight:800;margin:.5rem">Ready to recognize</div>
+            <div class="panel-muted">102 flower classes · JPG / PNG</div>
+          </div>
+        </div>
+        """,unsafe_allow_html=True)
+        if st.button("Open Flower Recognition →",use_container_width=True):
+            st.session_state["flower_nav"]="Flower Recognition"
+            st.rerun()
+    with right:
+        st.markdown("""
+        <div class="panel">
+          <div class="panel-title">System Overview <span class="status">LIVE STATUS</span></div>
+          <div class="feature-row"><div><div class="feature-name">ResNet50 Architecture</div><div class="feature-detail">Deep residual learning architecture</div></div><b class="green">READY ●</b></div>
+          <div class="feature-row"><div><div class="feature-name">MobileNetV2 Architecture</div><div class="feature-detail">Efficient lightweight CNN architecture</div></div><b class="green">READY ●</b></div>
+          <div class="feature-row"><div><div class="feature-name">Grad-CAM Explainability</div><div class="feature-detail">Visual model attention heatmap</div></div><b class="green">READY ●</b></div>
+        </div>
+        """,unsafe_allow_html=True)
 
-st.markdown('<div class="section-heading">✦ Mulai analisis bunga</div>', unsafe_allow_html=True)
-st.caption("Unggah foto bunga yang jelas untuk mendapatkan hasil klasifikasi dari kedua model.")
-
-uploaded_file = st.file_uploader(
-    "Pilih gambar bunga",
-    type=["jpg", "jpeg", "png"]
-)
-
-if uploaded_file is not None:
-
-    try:
-
-        image = Image.open(uploaded_file).convert("RGB")
-
-        st.markdown('<div class="section-heading">✦ Pratinjau gambar</div>', unsafe_allow_html=True)
-
-        st.image(
-            image,
-            caption="Gambar input",
-            width=350
-        )
-
-        if st.button(
-            "🔍 Analisis Gambar",
-            type="primary",
-            use_container_width=True
-        ):
-
-            available_models = {
-                name: model
-                for name, model in models.items()
-                if model is not None
-            }
-
-            if not available_models:
-                st.error("Tidak ada model yang berhasil dimuat.")
-
-            else:
-
-                results = {}
-
-                with st.spinner("Sedang menganalisis gambar..."):
-
-                    for model_name, model in available_models.items():
-
-                        results[model_name] = predict_image(
-                            image,
-                            model,
-                            model_name
-                        )
-
-                st.markdown("""
-<div class="success-wave">
-  <div class="petals"><i>🌸</i><i>✿</i><i>🌼</i><i>❀</i><i>🌸</i></div>
-  <span>✦ ANALISIS BERHASIL! Hasil prediksi AI sudah siap ditampilkan.</span>
-</div>
-""", unsafe_allow_html=True)
-                st.balloons()
-
-                st.divider()
-                st.markdown('<div class="section-heading">✦ Hasil prediksi AI</div>', unsafe_allow_html=True)
-
-                columns = st.columns(len(results))
-
-                for column, (model_name, predictions) in zip(
-                    columns,
-                    results.items()
-                ):
-
-                    with column:
-
-                        st.subheader(model_name)
-
-                        for i, prediction in enumerate(predictions):
-
-                            st.markdown(
-                                f"**Top {i + 1}: Kategori "
-                                f"{prediction['category']}**"
-                            )
-
-                            st.progress(
-                                min(
-                                    prediction["confidence"] / 100,
-                                    1.0
-                                )
-                            )
-
-                            st.write(
-                                f"Confidence: "
-                                f"{prediction['confidence']:.2f}%"
-                            )
-
-                st.divider()
-                st.markdown('<div class="section-heading">✦ Explainable AI · Grad-CAM</div>', unsafe_allow_html=True)
-
-                resnet_model = models.get("ResNet50")
-
-                if resnet_model is not None:
-
-                    try:
-
-                        with st.spinner("Membuat visualisasi Grad-CAM..."):
-
-                            gradcam_image = generate_gradcam(
-                                image,
-                                resnet_model
-                            )
-
-                        st.image(
-                            gradcam_image,
-                            caption="Visualisasi Grad-CAM ResNet50",
-                            width=500
-                        )
-
-                    except Exception as e:
-                        st.warning(
-                            f"Grad-CAM gagal dibuat: {e}"
-                        )
-
+def render_recognition():
+    st.markdown('<div class="kicker">✦ COMPUTER VISION · IMAGE CLASSIFICATION</div><h1>Flower Recognition</h1><p class="subline">Unggah gambar bunga untuk membandingkan prediksi ResNet50 dan MobileNetV2 serta melihat interpretasi Grad-CAM.</p>',unsafe_allow_html=True)
+    uploaded_file = st.file_uploader("Upload flower image",type=["jpg","jpeg","png"])
+    if uploaded_file is not None:
+        try:
+            image = Image.open(uploaded_file).convert("RGB")
+            left,right = st.columns([.9,1.1])
+            with left:
+                st.image(image,caption="Input image",use_container_width=True)
+            with right:
+                st.markdown('<div class="panel"><div class="panel-title">Image details</div><div class="feature-row"><span class="feature-name">Format</span><span class="panel-muted">JPG / PNG</span></div><div class="feature-row"><span class="feature-name">Image size</span><span class="panel-muted">'+str(image.size[0])+' × '+str(image.size[1])+'</span></div><div class="feature-row"><span class="feature-name">Input size</span><span class="panel-muted">224 × 224</span></div><div class="feature-row"><span class="feature-name">Target classes</span><span class="panel-muted">102 categories</span></div></div>',unsafe_allow_html=True)
+            if st.button("✦ Analyze Flower Image",use_container_width=True):
+                available_models={n:m for n,m in models.items() if m is not None}
+                if not available_models:
+                    st.error("Model belum berhasil dimuat.")
                 else:
-                    st.info(
-                        "Grad-CAM membutuhkan model ResNet50."
-                    )
+                    results={}
+                    with st.spinner("AI sedang menganalisis gambar..."):
+                        for name,model in available_models.items():
+                            results[name]=predict_image(image,model,name)
+                    st.markdown('<div class="result-banner">✦ ANALYSIS COMPLETE — Prediksi berhasil dihasilkan.</div>',unsafe_allow_html=True)
+                    st.balloons()
+                    st.write("")
+                    cols=st.columns(len(results))
+                    for col,(name,preds) in zip(cols,results.items()):
+                        with col:
+                            st.markdown(f'<div class="panel"><div class="panel-title">{name} · TOP 3 PREDICTIONS</div>',unsafe_allow_html=True)
+                            for idx,pred in enumerate(preds):
+                                st.markdown(f"**Top {idx+1}: Kategori {pred['category']}**")
+                                st.progress(min(pred["confidence"]/100,1.0))
+                                st.caption(f"Confidence: {pred['confidence']:.2f}%")
+                            st.markdown("</div>",unsafe_allow_html=True)
+                    st.write("")
+                    st.markdown('<div class="panel-title">Explainable AI · Grad-CAM (ResNet50)</div>',unsafe_allow_html=True)
+                    resnet=models.get("ResNet50")
+                    if resnet is not None:
+                        try:
+                            with st.spinner("Generating Grad-CAM heatmap..."):
+                                cam=generate_gradcam(image,resnet)
+                            st.image(cam,caption="Grad-CAM overlay — area perhatian model ResNet50",width=520)
+                        except Exception as e:
+                            st.warning(f"Grad-CAM gagal dibuat: {e}")
+        except Exception as e:
+            st.error(f"Gambar gagal diproses: {e}")
 
-    except Exception as e:
-        st.error(f"Gambar gagal diproses: {e}")
+def render_model_analysis():
+    st.markdown('<div class="kicker">✦ MODEL PERFORMANCE · EVALUATION</div><h1>Model Analysis</h1><p class="subline">Perbandingan performa model berdasarkan hasil evaluasi pada dataset pengujian.</p>',unsafe_allow_html=True)
+    a,b=st.columns(2)
+    with a:
+        st.markdown('<div class="panel"><div class="panel-title">ResNet50</div><div class="panel-value">73.95%</div><div class="green">Test Accuracy</div><p class="panel-muted">Macro Precision 72.11% · Macro Recall 75.60% · Macro F1 72.19%</p></div>',unsafe_allow_html=True)
+    with b:
+        st.markdown('<div class="panel"><div class="panel-title">MobileNetV2</div><div class="panel-value">63.44%</div><div class="green">Test Accuracy</div><p class="panel-muted">Macro Precision 62.39% · Macro Recall 64.76% · Macro F1 61.09%</p></div>',unsafe_allow_html=True)
+    st.write("")
+    st.markdown('<div class="panel-title">Performance comparison</div>',unsafe_allow_html=True)
+    st.dataframe({
+        "Metric":["Accuracy","Macro Precision","Macro Recall","Macro F1"],
+        "ResNet50":[73.95,72.11,75.60,72.19],
+        "MobileNetV2":[63.44,62.39,64.76,61.09]
+    },use_container_width=True,hide_index=True)
 
+def render_technology(name):
+    info={
+      "ResNet50":("RESIDUAL NETWORK · 50 LAYERS","ResNet50","ResNet50 merupakan arsitektur Convolutional Neural Network dengan 50 lapisan. Residual connections membantu aliran informasi dan gradien selama proses pembelajaran. Pada FlowerInsight AI, ResNet50 digunakan untuk klasifikasi gambar bunga."),
+      "MobileNetV2":("LIGHTWEIGHT CNN · EFFICIENT INFERENCE","MobileNetV2","MobileNetV2 adalah arsitektur CNN yang dirancang efisien untuk komputasi lebih ringan. Arsitektur ini menggunakan depthwise separable convolution dan inverted residual blocks. Dalam proyek ini, MobileNetV2 menjadi model pembanding ResNet50."),
+      "Explainable AI":("MODEL INTERPRETABILITY · VISUAL EXPLANATION","Grad-CAM","Gradient-weighted Class Activation Mapping menghasilkan heatmap yang membantu menunjukkan area gambar yang paling berpengaruh terhadap prediksi model. Pada proyek ini, Grad-CAM diterapkan pada ResNet50 untuk membantu interpretasi hasil klasifikasi.")
+    }
+    kicker,title,desc=info[name]
+    st.markdown(f'<div class="kicker">✦ {kicker}</div><h1>{title}</h1><p class="subline">{desc}</p>',unsafe_allow_html=True)
+    if name=="ResNet50":
+        st.markdown('<div class="panel"><div class="panel-title">Model performance</div><div class="panel-value">73.95%</div><div class="green">Test Accuracy</div><p class="panel-muted">Macro Precision 72.11% · Macro Recall 75.60% · Macro F1 72.19%</p></div>',unsafe_allow_html=True)
+    elif name=="MobileNetV2":
+        st.markdown('<div class="panel"><div class="panel-title">Model performance</div><div class="panel-value">63.44%</div><div class="green">Test Accuracy</div><p class="panel-muted">Macro Precision 62.39% · Macro Recall 64.76% · Macro F1 61.09%</p></div>',unsafe_allow_html=True)
+    else:
+        st.markdown('<div class="panel"><div class="panel-title">How to read Grad-CAM</div><div class="feature-row"><span class="feature-name">Heatmap colors</span><span class="panel-muted">Show relative attention intensity</span></div><div class="feature-row"><span class="feature-name">Overlay</span><span class="panel-muted">Combines heatmap with original image</span></div><div class="panel-muted">Grad-CAM is an interpretation aid, not proof that every highlighted region is causally responsible for the prediction.</div></div>',unsafe_allow_html=True)
 
-st.divider()
+if page=="Dashboard":
+    render_dashboard()
+elif page=="Flower Recognition":
+    render_recognition()
+elif page=="Model Analysis":
+    render_model_analysis()
+else:
+    render_technology(tech_page)
 
-st.markdown('<div class="footer-note">FLOWERINSIGHT AI &nbsp;·&nbsp; Oxford Flowers 102 &nbsp;·&nbsp; ResNet50 &nbsp;·&nbsp; MobileNetV2 &nbsp;·&nbsp; Grad-CAM<br>Made for learning and exploration</div>', unsafe_allow_html=True)
+st.markdown('<div class="side-foot" style="text-align:center;margin-top:3rem">FLOWERINSIGHT AI · OXFORD FLOWERS 102 · RESNET50 · MOBILENETV2 · GRAD-CAM</div>',unsafe_allow_html=True)
