@@ -572,6 +572,10 @@ with st.sidebar:
 
 st.markdown('<div class="topline"><span>Workspace / <b style="color:#dff8e8"> ' + page + ' </b></span><span class="online">● &nbsp; AI SYSTEM ONLINE</span></div>', unsafe_allow_html=True)
 
+if page != "Welcome":
+    st.button("← Kembali ke pilihan utama", key="global_back_welcome",
+              on_click=navigate_to, args=("Welcome",))
+
 models = load_models()
 
 def navigate_to(target):
@@ -725,10 +729,26 @@ def render_technology(name):
     }
     kicker,title,desc=info[name]
     st.markdown(f'<div class="kicker">✦ {kicker}</div><h1>{title}</h1><p class="subline">{desc}</p>',unsafe_allow_html=True)
-    if name=="ResNet50":
-        st.markdown('<div class="panel"><div class="panel-title">Model performance</div><div class="panel-value">73.95%</div><div class="green">Test Accuracy</div><p class="panel-muted">Macro Precision 72.11% · Macro Recall 75.60% · Macro F1 72.19%</p></div>',unsafe_allow_html=True)
-    elif name=="MobileNetV2":
-        st.markdown('<div class="panel"><div class="panel-title">Model performance</div><div class="panel-value">63.44%</div><div class="green">Test Accuracy</div><p class="panel-muted">Macro Precision 62.39% · Macro Recall 64.76% · Macro F1 61.09%</p></div>',unsafe_allow_html=True)
+    if name in ("ResNet50","MobileNetV2"):
+        metrics = {
+            "ResNet50": {"Accuracy":73.95,"Macro Precision":72.11,"Macro Recall":75.60,"Macro F1":72.19},
+            "MobileNetV2": {"Accuracy":63.44,"Macro Precision":62.39,"Macro Recall":64.76,"Macro F1":61.09}
+        }
+        selected = metrics[name]
+        st.markdown('<div class="welcome-section">Hasil evaluasi pada data test 📈</div>',unsafe_allow_html=True)
+        k1,k2,k3,k4=st.columns(4)
+        for col,(label,value) in zip((k1,k2,k3,k4),selected.items()):
+            with col:
+                st.metric(label,value=f"{value:.2f}%")
+        st.write("")
+        st.markdown('<div class="panel-title">Ringkasan performa model</div>',unsafe_allow_html=True)
+        st.bar_chart({"Skor (%)":selected},y="Skor (%)",x_label="Metrik evaluasi",y_label="Persentase",height=300)
+        st.markdown(
+            '<div class="panel"><div class="panel-title">Interpretasi hasil</div>'
+            + ( '<p class="panel-muted">ResNet50 memperoleh accuracy 73.95% dan Macro-F1 72.19%. Pada pengujian ini, ResNet50 memiliki skor lebih tinggi dibanding MobileNetV2 pada keempat metrik yang ditampilkan.</p>' if name=="ResNet50" else '<p class="panel-muted">MobileNetV2 memperoleh accuracy 63.44% dan Macro-F1 61.09%. Model ini menjadi pembanding yang lebih ringan, tetapi skor evaluasinya pada pengujian ini berada di bawah ResNet50.</p>' )
+            + '<p class="panel-muted">Angka merupakan hasil evaluasi test yang dicatat untuk proyek FlowerInsight AI; bukan confidence dari satu gambar yang diunggah.</p></div>',
+            unsafe_allow_html=True
+        )
     else:
         st.markdown('<div class="panel"><div class="panel-title">How to read Grad-CAM</div><div class="feature-row"><span class="feature-name">Heatmap colors</span><span class="panel-muted">Show relative attention intensity</span></div><div class="feature-row"><span class="feature-name">Overlay</span><span class="panel-muted">Combines heatmap with original image</span></div><div class="panel-muted">Grad-CAM is an interpretation aid, not proof that every highlighted region is causally responsible for the prediction.</div></div>',unsafe_allow_html=True)
 
