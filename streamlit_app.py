@@ -21,6 +21,95 @@ st.set_page_config(
     layout="wide"
 )
 
+
+
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --forest: #173f35;
+  --leaf: #2d765d;
+  --mint: #dff2e7;
+  --cream: #f7f8f2;
+  --ink: #20332c;
+}
+.stApp {
+  background:
+    radial-gradient(ellipse at 8% 3%, rgba(172, 211, 180, .28), transparent 30%),
+    radial-gradient(ellipse at 92% 18%, rgba(235, 210, 155, .20), transparent 28%),
+    linear-gradient(180deg, #f8faf5 0%, #f1f6ef 55%, #f8f8f2 100%);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+[data-testid="stHeader"] { background: rgba(248,250,245,.72); }
+[data-testid="stMainBlockContainer"] { max-width: 1180px; padding-top: 2.2rem; padding-bottom: 4rem; }
+h1, h2, h3, p, label, [data-testid="stMetricValue"] { font-family: 'DM Sans', sans-serif; }
+h1 { color: var(--forest); letter-spacing: -1.8px; }
+h2, h3 { color: #244b3d; letter-spacing: -.5px; }
+.hero {
+  position: relative; overflow: hidden; padding: 2.8rem 3rem;
+  border-radius: 28px; color: #f7fff8;
+  background: linear-gradient(118deg, #12382f 0%, #1d5a45 58%, #34765a 100%);
+  box-shadow: 0 22px 55px rgba(24,70,53,.18);
+  animation: riseIn .8s ease both;
+}
+.hero:before, .hero:after {
+  content: ''; position: absolute; border-radius: 50%; pointer-events: none;
+  border: 1px solid rgba(255,255,255,.16);
+}
+.hero:before { width: 330px; height: 330px; right: -85px; top: -170px; box-shadow: 0 0 0 28px rgba(255,255,255,.035), 0 0 0 58px rgba(255,255,255,.025); }
+.hero:after { width: 190px; height: 190px; right: 115px; bottom: -145px; background: rgba(218,239,207,.08); }
+.hero-kicker { color: #c5e7cf; font-size: .78rem; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; }
+.hero-title { color: white; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.2rem,5vw,3.6rem); font-weight: 700; line-height: 1.08; margin: .65rem 0 .8rem; }
+.hero-copy { color: rgba(246,255,247,.82); font-size: 1.02rem; max-width: 700px; line-height: 1.7; }
+.hero-pill { display: inline-block; margin-top: 1.25rem; padding: .48rem .85rem; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; color: #e8f6e9; background: rgba(255,255,255,.09); font-size: .78rem; }
+.section-heading { margin: 2.2rem 0 .8rem; color: #234b3c; font-weight: 800; font-size: 1.35rem; }
+div[data-testid="stMetric"] {
+  background: rgba(255,255,255,.78); border: 1px solid rgba(55,105,78,.12);
+  border-radius: 18px; padding: 1rem 1.2rem; box-shadow: 0 8px 24px rgba(31,70,49,.06);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+div[data-testid="stMetric"]:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(31,70,49,.11); }
+div[data-testid="stMetricLabel"] { color: #648071; font-weight: 700; }
+div[data-testid="stMetricValue"] { color: var(--forest); font-weight: 800; }
+[data-testid="stFileUploader"] {
+  background: rgba(255,255,255,.72); border: 1.5px dashed #8eb59a;
+  border-radius: 20px; padding: 1rem; transition: border-color .25s, background .25s, transform .25s;
+}
+[data-testid="stFileUploader"]:hover { border-color: #34765a; background: #f4fbf4; transform: translateY(-2px); }
+.stButton > button {
+  border: 0; border-radius: 14px; padding: .72rem 1.2rem;
+  background: linear-gradient(105deg, #1c5a43, #39825e); color: white;
+  font-weight: 800; letter-spacing: .2px; box-shadow: 0 8px 18px rgba(31,91,63,.20);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.stButton > button:hover { transform: translateY(-3px) scale(1.01); box-shadow: 0 13px 25px rgba(31,91,63,.28); filter: brightness(1.06); color: white; }
+.stButton > button:active { transform: translateY(1px) scale(.985); }
+div[data-testid="stProgress"] > div > div { background: linear-gradient(90deg,#2d765d,#8ebf82); border-radius: 99px; }
+div[data-testid="stProgress"] > div { background: #e4eee4; border-radius: 99px; }
+div[data-testid="stAlert"] { border-radius: 14px; }
+hr { border-color: rgba(47,91,65,.13); margin: 1.8rem 0; }
+[data-testid="stImage"] img { border-radius: 18px; box-shadow: 0 12px 32px rgba(27,59,42,.13); }
+.result-card {
+  background: rgba(255,255,255,.82); border: 1px solid rgba(49,101,71,.13);
+  border-radius: 20px; padding: 1.1rem 1.3rem; margin: .45rem 0 1rem;
+  box-shadow: 0 8px 24px rgba(30,70,48,.055); animation: riseIn .55s ease both;
+}
+.result-card h3 { margin-top: 0; color: #1e563f; }
+.footer-note { text-align:center; color:#718679; font-size:.82rem; padding:1.4rem 0 .2rem; }
+@keyframes riseIn { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+@media (max-width: 700px) {
+  [data-testid="stMainBlockContainer"] { padding: 1rem 1rem 2rem; }
+  .hero { padding: 2rem 1.4rem; border-radius: 22px; }
+  .hero-copy { font-size: .94rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *:before, *:after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+""", unsafe_allow_html=True)
+
 HF_MODEL_REPO = "Kenirgi/flowerinsight-models"
 IMG_SIZE = (224, 224)
 
@@ -230,21 +319,20 @@ def generate_gradcam(image, model):
 # TAMPILAN UTAMA
 # =====================================================
 
-st.title("🌸 FlowerInsight AI")
-st.subheader(
-    "Klasifikasi 102 Kategori Bunga Menggunakan "
-    "ResNet50, MobileNetV2, dan Grad-CAM"
-)
+st.markdown("""
+<div class="hero">
+  <div class="hero-kicker">Botanical intelligence · Deep learning</div>
+  <div class="hero-title">FlowerInsight AI</div>
+  <div class="hero-copy">
+    Kenali keindahan 102 kategori bunga dengan kecerdasan buatan.
+    Bandingkan prediksi ResNet50 dan MobileNetV2, lalu jelajahi
+    area perhatian model melalui visualisasi Grad-CAM.
+  </div>
+  <div class="hero-pill">✿ Oxford Flowers 102 &nbsp;·&nbsp; 2 AI Models &nbsp;·&nbsp; Explainable AI</div>
+</div>
+""", unsafe_allow_html=True)
 
-st.markdown(
-    """
-    Unggah gambar bunga untuk mendapatkan prediksi
-    dari dua model Deep Learning dan melihat visualisasi
-    Explainable AI menggunakan Grad-CAM.
-    """
-)
-
-st.divider()
+st.markdown('<div class="section-heading">✦ Ringkasan sistem</div>', unsafe_allow_html=True)
 
 models = load_models()
 
@@ -256,7 +344,8 @@ with col1:
 with col2:
     st.metric("Model Deep Learning", "2")
 
-st.divider()
+st.markdown('<div class="section-heading">✦ Mulai analisis bunga</div>', unsafe_allow_html=True)
+st.caption("Unggah foto bunga yang jelas untuk mendapatkan hasil klasifikasi dari kedua model.")
 
 uploaded_file = st.file_uploader(
     "Pilih gambar bunga",
@@ -269,7 +358,7 @@ if uploaded_file is not None:
 
         image = Image.open(uploaded_file).convert("RGB")
 
-        st.subheader("Gambar yang Diunggah")
+        st.markdown('<div class="section-heading">✦ Pratinjau gambar</div>', unsafe_allow_html=True)
 
         st.image(
             image,
@@ -309,7 +398,7 @@ if uploaded_file is not None:
                 st.success("Analisis gambar selesai!")
 
                 st.divider()
-                st.header("Hasil Prediksi")
+                st.markdown('<div class="section-heading">✦ Hasil prediksi AI</div>', unsafe_allow_html=True)
 
                 columns = st.columns(len(results))
 
@@ -342,7 +431,7 @@ if uploaded_file is not None:
                             )
 
                 st.divider()
-                st.header("Explainable AI - Grad-CAM")
+                st.markdown('<div class="section-heading">✦ Explainable AI · Grad-CAM</div>', unsafe_allow_html=True)
 
                 resnet_model = models.get("ResNet50")
 
@@ -379,7 +468,4 @@ if uploaded_file is not None:
 
 st.divider()
 
-st.caption(
-    "FlowerInsight AI | Oxford Flowers 102 | "
-    "ResNet50 • MobileNetV2 • Grad-CAM"
-)
+st.markdown('<div class="footer-note">FLOWERINSIGHT AI &nbsp;·&nbsp; Oxford Flowers 102 &nbsp;·&nbsp; ResNet50 &nbsp;·&nbsp; MobileNetV2 &nbsp;·&nbsp; Grad-CAM<br>Made for learning and exploration</div>', unsafe_allow_html=True)
