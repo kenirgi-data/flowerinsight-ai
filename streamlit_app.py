@@ -268,6 +268,16 @@ div[data-testid="stMetricValue"]{color:#087342 !important;}
 .choice-copy{color:#8da999;font-size:.8rem;line-height:1.65;min-height:48px;}
 .welcome-section{color:#eafff1;font-size:1.1rem;font-weight:800;margin:2rem 0 1rem;}
 .welcome-button .stButton>button{min-height:46px;}
+
+/* Performance mode: keep the dark emerald look, reduce expensive continuous effects */
+.stApp{background:radial-gradient(ellipse at 70% 0%,#123b2b 0%,#071a13 48%,#04100c 100%) !important;animation:none !important;background-size:auto !important;}
+.stApp:before,.stApp:after{animation:none !important;filter:none !important;opacity:.12 !important;}
+.ambient-scene,.ambient-orb,.ambient-flower{animation:none !important;filter:none !important;opacity:.12 !important;}
+.hero,.hero:before,.hero:after,.page-hero,.choice-card,.panel,.info-card,.welcome-wrap{animation:none !important;filter:none !important;}
+div[data-testid="stMetric"],div[data-testid="stMetric"]:after{animation:none !important;}
+.stButton>button{animation:none !important;transition:background-color .15s ease,border-color .15s ease !important;}
+[data-testid="stImage"] img{transition:none !important;animation:none !important;}
+[data-testid="stMainBlockContainer"]{scroll-behavior:auto !important;}
 </style>
 """, unsafe_allow_html=True)
 st.markdown("""
@@ -291,6 +301,7 @@ IMG_SIZE = (224, 224)
 # =====================================================
 
 @st.cache_resource
+@st.cache_resource(show_spinner="Memuat model AI...", max_entries=1)
 def load_models():
 
     models = {}
@@ -549,6 +560,10 @@ hr{border-color:rgba(125,190,153,.13)!important;}
 </style>
 """, unsafe_allow_html=True)
 
+def navigate_to(target):
+    # Callback runs before the next script rerun, so the radio state is safe to update here.
+    st.session_state["nav_choice"] = target
+
 with st.sidebar:
     st.markdown('<div class="brand-lockup"><span class="brand-mark">✿</span> FlowerInsight AI</div>', unsafe_allow_html=True)
     st.markdown('<div class="side-label">WORKSPACE</div>', unsafe_allow_html=True)
@@ -577,10 +592,6 @@ if page != "Welcome":
               on_click=navigate_to, args=("Welcome",))
 
 models = load_models()
-
-def navigate_to(target):
-    # Callback runs before the next script rerun, so the radio state is safe to update here.
-    st.session_state["nav_choice"] = target
 
 def render_welcome():
     st.markdown("""
@@ -662,6 +673,7 @@ def render_dashboard():
         """,unsafe_allow_html=True)
 
 def render_recognition():
+    models = load_models()
     st.markdown('<div class="kicker">✦ COMPUTER VISION · IMAGE CLASSIFICATION</div><h1>Flower Recognition</h1><p class="subline">Unggah gambar bunga untuk membandingkan prediksi ResNet50 dan MobileNetV2 serta melihat interpretasi Grad-CAM.</p>',unsafe_allow_html=True)
     uploaded_file = st.file_uploader("Upload flower image",type=["jpg","jpeg","png"])
     if uploaded_file is not None:
