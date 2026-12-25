@@ -533,17 +533,13 @@ hr{border-color:rgba(125,190,153,.13)!important;}
 with st.sidebar:
     st.markdown('<div class="brand-lockup"><span class="brand-mark">✿</span> FlowerInsight AI</div>', unsafe_allow_html=True)
     st.markdown('<div class="side-label">WORKSPACE</div>', unsafe_allow_html=True)
+    st.markdown('<div class="side-label">Choose a destination</div>', unsafe_allow_html=True)
     page = st.radio(
-        "Workspace",
-        ["Dashboard", "Flower Recognition", "Model Analysis"],
+        "Navigation",
+        ["Dashboard", "Flower Recognition", "Model Analysis", "ResNet50", "MobileNetV2", "Explainable AI"],
         label_visibility="collapsed"
     )
-    st.markdown('<div class="side-label">INTELLIGENCE</div>', unsafe_allow_html=True)
-    tech_page = st.radio(
-        "Intelligence",
-        ["ResNet50", "MobileNetV2", "Explainable AI"],
-        label_visibility="collapsed"
-    )
+    tech_page = page
     st.markdown("""
     <div class="side-foot">
       <b style="color:#b9e8cf">FLOWERINSIGHT AI</b><br>
