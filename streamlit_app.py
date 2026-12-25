@@ -408,12 +408,66 @@ def predict_image(image, model, model_name):
 
     for index in top_indices:
 
+        category = int(index) + 1
         results.append({
-            "category": int(index) + 1,
+            "category": category,
+            "flower_name": flower_label(category),
             "confidence": float(probabilities[index] * 100)
         })
 
     return results
+
+
+# Oxford Flowers 102 class names, ordered exactly as the dataset labels (1-based display).
+FLOWER_NAMES = [
+    "pink primrose", "hard-leaved pocket orchid", "canterbury bells", "sweet pea",
+    "english marigold", "tiger lily", "moon orchid", "bird of paradise",
+    "monkshood", "globe thistle", "snapdragon", "colt's foot", "king protea",
+    "spear thistle", "yellow iris", "globe-flower", "purple coneflower",
+    "peruvian lily", "balloon flower", "giant white arum lily", "fire lily",
+    "pincushion flower", "fritillary", "red ginger", "grape hyacinth",
+    "corn poppy", "prince of wales feathers", "stemless gentian", "artichoke",
+    "sweet william", "carnation", "garden phlox", "love in the mist",
+    "mexican aster", "alpine sea holly", "ruby-lipped cattleya", "cape flower",
+    "great masterwort", "siam tulip", "lenten rose", "barbeton daisy",
+    "daffodil", "sword lily", "poinsettia", "bolero deep blue", "wallflower",
+    "marigold", "buttercup", "oxeye daisy", "common dandelion", "petunia",
+    "wild pansy", "primula", "sunflower", "pelargonium", "bishop of llandaff",
+    "gaura", "geranium", "orange dahlia", "pink-yellow dahlia?",
+    "cautleya spicata", "japanese anemone", "black-eyed susan", "silverbush",
+    "californian poppy", "osteospermum", "spring crocus", "bearded iris",
+    "windflower", "tree poppy", "gazania", "azalea", "water lily", "rose",
+    "thorn apple", "morning glory", "passion flower", "lotus", "toad lily",
+    "anthurium", "frangipani", "clematis", "hibiscus", "columbine",
+    "desert-rose", "tree mallow", "magnolia", "cyclamen", "watercress",
+    "canna lily", "hippeastrum", "bee balm", "ball moss", "foxglove",
+    "bougainvillea", "camellia", "mallow", "mexican petunia", "bromelia",
+    "blanket flower", "trumpet creeper", "blackberry lily"
+]
+
+# Common Indonesian names where a reliable everyday equivalent is available.
+FLOWER_NAMES_ID = {
+    1: "Primula merah muda", 4: "Kacang kapri manis", 5: "Marigold Inggris",
+    6: "Lili harimau", 8: "Cendrawasih", 15: "Iris kuning",
+    18: "Echinacea ungu", 24: "Jahe merah", 26: "Poppy",
+    29: "Artichoke", 31: "Anyelir", 42: "Bakung",
+    44: "Poinsettia", 47: "Marigold", 50: "Dandelion",
+    51: "Petunia", 54: "Bunga matahari", 59: "Geranium",
+    64: "Susan bermata hitam", 65: "Poppy California",
+    73: "Azalea", 74: "Teratai air", 75: "Mawar",
+    77: "Bunga markisa", 78: "Teratai", 82: "Anthurium",
+    84: "Kembang sepatu", 88: "Magnolia", 89: "Cyclamen",
+    92: "Kana", 97: "Bugenvil", 99: "Kembang sepatu kapas"
+}
+
+def flower_label(category):
+    """Return the dataset class name and an Indonesian common name when available."""
+    idx = int(category) - 1
+    if idx < 0 or idx >= len(FLOWER_NAMES):
+        return f"Unknown class {category}"
+    english = FLOWER_NAMES[idx].title()
+    indonesia = FLOWER_NAMES_ID.get(int(category))
+    return f"{english} ({indonesia})" if indonesia else english
 
 
 # =====================================================
@@ -725,7 +779,8 @@ def render_recognition():
                         with col:
                             st.markdown(f'<div class="panel"><div class="panel-title">{name} · TOP 3 PREDICTIONS</div>',unsafe_allow_html=True)
                             for idx,pred in enumerate(preds):
-                                st.markdown(f"**Top {idx+1}: Kategori {pred['category']}**")
+                                st.markdown(f"**Top {idx+1}: {pred['flower_name']}**")
+                                st.caption(f"Kategori dataset: {pred['category']}")
                                 st.progress(min(pred["confidence"]/100,1.0))
                                 st.caption(f"Confidence: {pred['confidence']:.2f}%")
                             st.markdown("</div>",unsafe_allow_html=True)
