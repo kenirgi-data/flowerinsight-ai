@@ -284,13 +284,14 @@ div[data-testid="stMetricValue"]{color:#087342 !important;}
 .hero:before{animation:orbit 48s linear infinite !important;}
 .hero:after{animation:flowerSway 12s ease-in-out infinite !important;}
 .page-hero,.welcome-wrap{animation:fadeUp .5s ease-out both !important;}
-.choice-card,.panel,.info-card{animation:cardAppear .45s ease-out both !important;transition:transform .18s ease-out,border-color .18s ease-out,background-color .18s ease-out !important;}
-.choice-card:hover,.panel:hover,.info-card:hover{transform:translateY(-3px) !important;}
-div[data-testid="stMetric"]{animation:none !important;transition:transform .18s ease-out,border-color .18s ease-out !important;}
-div[data-testid="stMetric"]:after{animation:shine 9s ease-in-out infinite !important;}
-.stButton>button{animation:none !important;transition:transform .16s ease-out,background-color .16s ease-out,border-color .16s ease-out !important;}
-.stButton>button:hover{transform:translateY(-2px) !important;}
-.stButton>button:active{transform:scale(.98) !important;}
+/* Informational cards stay static; only real buttons respond to clicks */
+.choice-card,.panel,.info-card{animation:cardAppear .35s ease-out both !important;transition:none !important;transform:none !important;}
+.choice-card:hover,.panel:hover,.info-card:hover{transform:none !important;box-shadow:inherit !important;}
+div[data-testid="stMetric"]{animation:none !important;transition:none !important;transform:none !important;}
+div[data-testid="stMetric"]:after{animation:none !important;}
+.stButton>button{animation:none !important;transition:transform .14s ease-out,background-color .14s ease-out,border-color .14s ease-out !important;}
+.stButton>button:hover{transform:translateY(-1px) !important;}
+.stButton>button:active{transform:scale(.99) !important;}
 [data-testid="stFileUploader"]{animation:fadeUp .45s ease-out both !important;transition:border-color .18s ease-out,background-color .18s ease-out !important;}
 [data-testid="stImage"] img{animation:imageReveal .45s ease-out both !important;transition:transform .18s ease-out !important;}
 [data-testid="stImage"] img:hover{transform:scale(1.008) !important;}
