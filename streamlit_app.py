@@ -33,12 +33,40 @@ st.markdown("""
 .stApp {
   color:var(--ink); font-family:'DM Sans',sans-serif;
   background:
-    radial-gradient(circle at 12% 18%,rgba(149,205,157,.24),transparent 23%),
-    radial-gradient(circle at 88% 34%,rgba(239,205,135,.19),transparent 25%),
-    linear-gradient(120deg,#f4f8ef,#edf6ed,#fbf7eb,#eef7f0);
-  background-size:180% 180%;
-  animation:ambientFlow 18s ease-in-out infinite;
+    radial-gradient(ellipse at 15% 20%,rgba(142,210,157,.34) 0%,transparent 34%),
+    radial-gradient(ellipse at 82% 30%,rgba(255,213,145,.30) 0%,transparent 32%),
+    radial-gradient(ellipse at 55% 88%,rgba(123,190,157,.26) 0%,transparent 36%),
+    linear-gradient(120deg,#eef8eb,#e8f5ed,#fff7e9,#e9f5eb);
+  background-size:160% 160%;
+  animation:ambientFlow 10s ease-in-out infinite;
+  position:relative;
 }
+.stApp:before,.stApp:after {
+  content:"";position:fixed;z-index:0;pointer-events:none;border-radius:50%;
+  filter:blur(1px);mix-blend-mode:multiply;
+}
+.stApp:before {
+  width:390px;height:390px;left:-130px;top:18%;
+  background:
+    radial-gradient(ellipse at 50% 10%,rgba(255,255,255,.72) 0 8%,transparent 9%),
+    radial-gradient(ellipse at 50% 90%,rgba(255,255,255,.62) 0 8%,transparent 9%),
+    radial-gradient(ellipse at 10% 50%,rgba(255,255,255,.65) 0 8%,transparent 9%),
+    radial-gradient(ellipse at 90% 50%,rgba(255,255,255,.65) 0 8%,transparent 9%),
+    radial-gradient(circle,rgba(112,176,128,.20) 0 13%,transparent 14%);
+  animation:floatBloom 19s ease-in-out infinite;
+}
+.stApp:after {
+  width:470px;height:470px;right:-160px;bottom:2%;
+  background:
+    radial-gradient(ellipse at 50% 8%,rgba(255,255,255,.58) 0 7%,transparent 8%),
+    radial-gradient(ellipse at 50% 92%,rgba(255,255,255,.58) 0 7%,transparent 8%),
+    radial-gradient(ellipse at 8% 50%,rgba(255,255,255,.58) 0 7%,transparent 8%),
+    radial-gradient(ellipse at 92% 50%,rgba(255,255,255,.58) 0 7%,transparent 8%),
+    radial-gradient(circle,rgba(228,194,125,.18) 0 13%,transparent 14%);
+  animation:floatBloom 24s ease-in-out infinite reverse;
+}
+[data-testid="stAppViewContainer"]{position:relative;z-index:1;}
+[data-testid="stMain"]{position:relative;z-index:1;}
 [data-testid="stHeader"] {background:rgba(248,250,245,.60);backdrop-filter:blur(14px);}
 [data-testid="stMainBlockContainer"] {max-width:1180px;padding-top:2.2rem;padding-bottom:4rem;}
 h1,h2,h3,p,label,[data-testid="stMetricValue"]{font-family:'DM Sans',sans-serif;}
@@ -97,7 +125,8 @@ hr{border-color:rgba(47,91,65,.13);margin:1.9rem 0;}
 [data-testid="stImage"] img{border-radius:20px;box-shadow:0 14px 36px rgba(27,59,42,.15);transition:transform .4s ease,box-shadow .4s ease;animation:imageReveal .7s ease both;}
 [data-testid="stImage"] img:hover{transform:scale(1.015) rotate(-.3deg);box-shadow:0 22px 48px rgba(27,59,42,.2);}
 .footer-note{text-align:center;color:#718679;font-size:.82rem;padding:1.7rem 0 .3rem;line-height:1.9;}
-@keyframes ambientFlow{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+@keyframes ambientFlow{0%,100%{background-position:0% 35%;}50%{background-position:100% 70%;}}
+@keyframes floatBloom{0%,100%{transform:translate3d(0,0,0) rotate(0deg) scale(.92);opacity:.48;}25%{transform:translate3d(35px,-45px,0) rotate(35deg) scale(1.05);opacity:.78;}50%{transform:translate3d(5px,-90px,0) rotate(90deg) scale(1.12);opacity:.62;}75%{transform:translate3d(-30px,-40px,0) rotate(145deg) scale(1.02);opacity:.82;}}
 @keyframes heroGradient{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
 @keyframes orbit{to{transform:rotate(360deg);}}
 @keyframes flowerSway{0%,100%{transform:rotate(-9deg) translateY(0);}50%{transform:rotate(8deg) translateY(-13px);}}
