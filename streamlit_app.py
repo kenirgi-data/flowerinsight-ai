@@ -249,6 +249,25 @@ div[data-testid="stMetricValue"]{color:#087342 !important;}
 .success-wave{background:linear-gradient(110deg,#087344,#18a65d,#75c96e) !important;}
 .footer-note{color:#527a60 !important;}
 @media(max-width:700px){[data-testid="stMainBlockContainer"]{margin:.5rem .4rem 1rem !important;padding:1.2rem !important;border-radius:22px !important;}}
+
+/* Welcome-first dark platform polish */
+.stApp{background:radial-gradient(ellipse at 75% 0%,#123d2b 0%,#071a13 43%,#04100c 100%) !important;}
+[data-testid="stMainBlockContainer"]{background:transparent !important;border:0 !important;box-shadow:none !important;backdrop-filter:none !important;max-width:1450px !important;}
+.page-hero .headline{color:#f1fff5 !important;}
+.page-hero .subline{color:#9ab4a4 !important;}
+.welcome-wrap{padding:2.6rem 0 1.4rem;animation:fadeIn .8s both;}
+.welcome-eyebrow{color:#43e5a0;font-size:.74rem;font-weight:900;letter-spacing:2.5px;}
+.welcome-title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.12;font-weight:700;color:#f0fff5;margin:.8rem 0;}
+.welcome-title span{color:#48e6a2;}
+.welcome-copy{color:#9bb6a5;font-size:1rem;line-height:1.8;max-width:760px;}
+.welcome-note{display:inline-block;margin-top:1rem;padding:.55rem .9rem;border-radius:30px;background:rgba(37,186,121,.10);border:1px solid rgba(66,230,160,.22);color:#aee9ca;font-size:.82rem;}
+.choice-card{height:100%;min-height:185px;padding:1.25rem;border-radius:18px;background:linear-gradient(145deg,#102b20,#091b14);border:1px solid rgba(89,190,135,.18);box-shadow:0 14px 35px rgba(0,0,0,.18);transition:.28s;}
+.choice-card:hover{transform:translateY(-5px);border-color:rgba(66,230,160,.55);box-shadow:0 18px 42px rgba(0,0,0,.28);}
+.choice-icon{font-size:1.8rem;margin-bottom:.8rem;}
+.choice-title{color:#edfff3;font-weight:800;font-size:1.05rem;margin-bottom:.45rem;}
+.choice-copy{color:#8da999;font-size:.8rem;line-height:1.65;min-height:48px;}
+.welcome-section{color:#eafff1;font-size:1.1rem;font-weight:800;margin:2rem 0 1rem;}
+.welcome-button .stButton>button{min-height:46px;}
 </style>
 """, unsafe_allow_html=True)
 st.markdown("""
@@ -536,7 +555,9 @@ with st.sidebar:
     st.markdown('<div class="side-label">Choose a destination</div>', unsafe_allow_html=True)
     page = st.radio(
         "Navigation",
-        ["Dashboard", "Flower Recognition", "Model Analysis", "ResNet50", "MobileNetV2", "Explainable AI"],
+        ["Welcome", "Dashboard", "Flower Recognition", "Model Analysis", "ResNet50", "MobileNetV2", "Explainable AI"],
+        index=0,
+        key="nav_choice",
         label_visibility="collapsed"
     )
     tech_page = page
@@ -552,6 +573,36 @@ with st.sidebar:
 st.markdown('<div class="topline"><span>Workspace / <b style="color:#dff8e8"> ' + page + ' </b></span><span class="online">● &nbsp; AI SYSTEM ONLINE</span></div>', unsafe_allow_html=True)
 
 models = load_models()
+
+def render_welcome():
+    st.markdown("""
+    <div class="welcome-wrap">
+      <div class="welcome-eyebrow">✦ DEEP LEARNING · COMPUTER VISION · EXPLAINABLE AI</div>
+      <div class="welcome-title">Selamat Datang di<br><span>FlowerInsight AI</span> 🌸</div>
+      <div class="welcome-copy">Halo! Senang melihatmu di sini 😊<br>
+      Yuk, jelajahi dunia bunga bersama Artificial Intelligence. Kamu bisa mencoba klasifikasi gambar bunga,
+      mengenal dua model Deep Learning, melihat perbandingan performa, dan memahami cara kerja Grad-CAM.</div>
+      <div class="welcome-note">✿ Oxford Flowers 102 &nbsp; · &nbsp; 8.189 images &nbsp; · &nbsp; 102 flower categories</div>
+    </div>
+    <div class="welcome-section">Mau mulai dari mana hari ini? ✨</div>
+    """,unsafe_allow_html=True)
+
+    choices=[
+      ("🌼","Dashboard","Lihat ringkasan platform, dataset, dan status sistem.","Dashboard"),
+      ("📷","Tes Identifikasi Bunga","Unggah foto bunga dan lihat hasil prediksi dua model AI.","Flower Recognition"),
+      ("🧠","ResNet50","Kenali arsitektur ResNet50 dan hasil evaluasi model.","ResNet50"),
+      ("🍃","MobileNetV2","Pelajari model CNN ringan dan hasil perbandingannya.","MobileNetV2"),
+      ("🔍","Explainable AI · Grad-CAM","Pahami heatmap yang menjelaskan area perhatian model.","Explainable AI"),
+      ("📊","Analisis Model","Bandingkan Accuracy, Precision, Recall, dan Macro-F1.","Model Analysis")
+    ]
+    for row_start in range(0,len(choices),3):
+        cols=st.columns(3)
+        for col,(icon,title,desc,target) in zip(cols,choices[row_start:row_start+3]):
+            with col:
+                st.markdown(f'<div class="choice-card"><div class="choice-icon">{icon}</div><div class="choice-title">{title}</div><div class="choice-copy">{desc}</div></div>',unsafe_allow_html=True)
+                if st.button("Mulai jelajahi →",key="welcome_"+target,use_container_width=True):
+                    st.session_state["nav_choice"]=target
+                    st.rerun()
 
 def render_dashboard():
     st.markdown("""
@@ -673,7 +724,9 @@ def render_technology(name):
     else:
         st.markdown('<div class="panel"><div class="panel-title">How to read Grad-CAM</div><div class="feature-row"><span class="feature-name">Heatmap colors</span><span class="panel-muted">Show relative attention intensity</span></div><div class="feature-row"><span class="feature-name">Overlay</span><span class="panel-muted">Combines heatmap with original image</span></div><div class="panel-muted">Grad-CAM is an interpretation aid, not proof that every highlighted region is causally responsible for the prediction.</div></div>',unsafe_allow_html=True)
 
-if page=="Dashboard":
+if page=="Welcome":
+    render_welcome()
+elif page=="Dashboard":
     render_dashboard()
 elif page=="Flower Recognition":
     render_recognition()
