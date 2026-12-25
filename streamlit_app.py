@@ -28,12 +28,12 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
 
 :root {
-  --forest:#123b30; --leaf:#347b58; --mint:#dff4e5; --cream:#f5f8ef; --ink:#20372d;
+  --forest:#073b2c; --leaf:#3f9b68; --mint:#dff4e5; --cream:#f5f8ef; --ink:#173d2d;
 }
 .stApp {
   color:var(--ink); font-family:'DM Sans',sans-serif;
-  background:linear-gradient(120deg,#eef8eb,#e8f5ed,#fff7e9,#e9f5eb) !important;
-  background-size:300% 300%;
+  background:linear-gradient(125deg,#073b2c 0%,#0d563d 28%,#176b49 52%,#0a4935 76%,#062f26 100%) !important;
+  background-size:350% 350%;
   animation:ambientFlow 12s ease-in-out infinite !important;
   position:relative;
 }
@@ -68,9 +68,9 @@ st.markdown("""
 h1,h2,h3,p,label,[data-testid="stMetricValue"]{font-family:'DM Sans',sans-serif;}
 h1,h2,h3{color:#244b3d;letter-spacing:-.6px;}
 .hero {
-  position:relative;isolation:isolate;overflow:hidden;padding:3.2rem 3.2rem;
+  position:relative;isolation:isolate;overflow:hidden;padding:3.6rem 3.4rem;
   min-height:300px;border-radius:34px;color:#f7fff8;
-  background:linear-gradient(115deg,#0e3028 0%,#15513e 48%,#39835e 100%);
+  background:linear-gradient(115deg,#052f25 0%,#07543a 42%,#14744b 72%,#0c4934 100%);
   background-size:200% 200%;animation:heroGradient 12s ease infinite,heroEnter .9s cubic-bezier(.2,.8,.2,1) both;
   box-shadow:0 28px 70px rgba(19,70,48,.23),inset 0 1px rgba(255,255,255,.18);
 }
@@ -160,14 +160,14 @@ hr{border-color:rgba(47,91,65,.13);margin:1.9rem 0;}
   animation:orbDriftThree 15s ease-in-out infinite alternate;
 }
 .ambient-flower {
-  position:absolute;display:block;width:120px;height:120px;opacity:.24;
+  position:absolute;display:block;width:150px;height:150px;opacity:.34;
   background:
-    radial-gradient(ellipse at 50% 19%,#79ae80 0 15%,transparent 16%),
-    radial-gradient(ellipse at 81% 43%,#79ae80 0 15%,transparent 16%),
-    radial-gradient(ellipse at 68% 78%,#79ae80 0 15%,transparent 16%),
-    radial-gradient(ellipse at 32% 78%,#79ae80 0 15%,transparent 16%),
-    radial-gradient(ellipse at 19% 43%,#79ae80 0 15%,transparent 16%),
-    radial-gradient(circle at 50% 50%,#d8b66d 0 11%,transparent 12%);
+    radial-gradient(ellipse at 50% 19%,#b7e8bd 0 15%,transparent 16%),
+    radial-gradient(ellipse at 81% 43%,#7fc995 0 15%,transparent 16%),
+    radial-gradient(ellipse at 68% 78%,#b7e8bd 0 15%,transparent 16%),
+    radial-gradient(ellipse at 32% 78%,#7fc995 0 15%,transparent 16%),
+    radial-gradient(ellipse at 19% 43%,#b7e8bd 0 15%,transparent 16%),
+    radial-gradient(circle at 50% 50%,#f0d58b 0 11%,transparent 12%);
   filter:drop-shadow(0 8px 14px rgba(60,110,70,.10));
   will-change:transform;
 }
@@ -182,6 +182,26 @@ hr{border-color:rgba(47,91,65,.13);margin:1.9rem 0;}
 @keyframes flowerDriftA{0%,100%{transform:translate3d(0,0,0) rotate(0) scale(.85);}50%{transform:translate3d(90px,-85px,0) rotate(150deg) scale(1.25);}}
 @keyframes flowerDriftB{0%,100%{transform:translate3d(0,0,0) rotate(0) scale(1);}50%{transform:translate3d(-110px,100px,0) rotate(-170deg) scale(.8);}}
 @keyframes flowerDriftC{0%,100%{transform:translate3d(0,0,0) rotate(0);}50%{transform:translate3d(60px,-110px,0) rotate(190deg);}}
+/* Botanical premium layer */
+.stApp:before,.stApp:after{opacity:.38;}
+[data-testid="stMainBlockContainer"]{background:rgba(239,250,239,.91);border:1px solid rgba(220,255,225,.45);border-radius:30px;padding:2.2rem 2.5rem 3rem;box-shadow:0 25px 90px rgba(0,20,12,.22);margin-top:1.4rem;margin-bottom:2rem;backdrop-filter:blur(15px);}
+.section-heading{color:#0b5639;text-shadow:0 2px 12px rgba(68,145,91,.12);}
+.info-card{border:1px solid rgba(120,183,133,.38);border-radius:20px;padding:1.2rem 1.35rem;background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(229,248,231,.96));box-shadow:0 12px 32px rgba(12,75,44,.10);animation:fadeUp .45s ease both;margin:.6rem 0 1.3rem;}
+.info-card h3{color:#0a5739;margin:.1rem 0 .45rem;}
+.info-card p{color:#385c49;line-height:1.7;margin:0;}
+.model-menu{color:#eaffed;background:linear-gradient(120deg,#0b4c35,#16734b);padding:1.05rem 1.2rem;border-radius:18px;margin:.4rem 0 .7rem;box-shadow:0 12px 28px rgba(5,55,32,.18);}
+.model-menu strong{color:#fff;}
+.success-wave{position:relative;overflow:hidden;border-radius:22px;padding:1.1rem 1.3rem;margin:.8rem 0 1.3rem;color:#f3fff5;background:linear-gradient(110deg,#075438,#168653,#0d6745);box-shadow:0 14px 34px rgba(5,83,49,.25);animation:successPop .65s cubic-bezier(.2,.8,.2,1) both;}
+.success-wave:before,.success-wave:after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;border:2px solid rgba(255,255,255,.55);border-radius:50%;transform:translate(-50%,-50%);animation:ripple 2.2s ease-out infinite;}
+.success-wave:after{animation-delay:1.1s;}
+.success-wave span{position:relative;z-index:1;font-weight:800;letter-spacing:.3px;}
+.petals{position:relative;height:0;pointer-events:none;z-index:3;}
+.petals i{position:absolute;top:-20px;font-style:normal;font-size:25px;animation:petalFall 3.5s ease-in forwards;}
+.petals i:nth-child(1){left:12%;animation-delay:0s}.petals i:nth-child(2){left:29%;animation-delay:.35s}.petals i:nth-child(3){left:48%;animation-delay:.1s}.petals i:nth-child(4){left:69%;animation-delay:.55s}.petals i:nth-child(5){left:87%;animation-delay:.2s}
+.stButton>button{border:1px solid rgba(57,125,79,.18);}
+@keyframes ripple{0%{width:20px;height:20px;opacity:.85;}100%{width:650px;height:650px;opacity:0;}}
+@keyframes successPop{0%{opacity:0;transform:translateY(14px) scale(.97);}100%{opacity:1;transform:translateY(0) scale(1);}}
+@keyframes petalFall{0%{opacity:0;transform:translateY(-5px) rotate(0deg);}15%{opacity:1;}100%{opacity:0;transform:translateY(240px) rotate(280deg);}}
 </style>
 """, unsafe_allow_html=True)
 st.markdown("""
@@ -418,6 +438,37 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
+st.markdown("""
+<div class="model-menu">
+  <strong>✿ JELAJAHI TEKNOLOGI FLOWERINSIGHT</strong><br>
+  <span style="color:#d5f2dc;font-size:.9rem">Pilih salah satu teknologi untuk membaca fungsi dan perannya dalam aplikasi.</span>
+</div>
+""", unsafe_allow_html=True)
+
+if "active_technology" not in st.session_state:
+    st.session_state.active_technology = ""
+
+menu1, menu2, menu3 = st.columns(3)
+with menu1:
+    if st.button("🌿 ResNet50", use_container_width=True):
+        st.session_state.active_technology = "ResNet50"
+with menu2:
+    if st.button("🍃 MobileNetV2", use_container_width=True):
+        st.session_state.active_technology = "MobileNetV2"
+with menu3:
+    if st.button("✨ Grad-CAM", use_container_width=True):
+        st.session_state.active_technology = "Grad-CAM"
+
+technology_info = {
+    "ResNet50": ("ResNet50 — Model klasifikasi utama", "ResNet50 adalah arsitektur Convolutional Neural Network (CNN) dengan 50 lapisan. Residual connections membantu aliran informasi dan gradien selama pelatihan. Dalam FlowerInsight AI, model ini digunakan untuk memprediksi kategori bunga dari gambar."),
+    "MobileNetV2": ("MobileNetV2 — Model ringan pembanding", "MobileNetV2 adalah arsitektur CNN yang dirancang lebih efisien dan ringan. Model ini menggunakan depthwise separable convolution dan inverted residual blocks sehingga cocok sebagai pembanding ResNet50 dari sisi performa klasifikasi dan efisiensi."),
+    "Grad-CAM": ("Grad-CAM — Explainable AI", "Grad-CAM (Gradient-weighted Class Activation Mapping) membuat heatmap untuk menunjukkan area gambar yang paling berpengaruh terhadap prediksi model. Warna yang lebih menonjol menunjukkan area yang mendapat perhatian lebih besar, bukan penanda bahwa seluruh objek telah dipahami model.")
+}
+
+if st.session_state.active_technology:
+    title, description = technology_info[st.session_state.active_technology]
+    st.markdown(f'<div class="info-card"><h3>{title}</h3><p>{description}</p></div>', unsafe_allow_html=True)
+
 st.markdown('<div class="section-heading">✦ Ringkasan sistem</div>', unsafe_allow_html=True)
 
 models = load_models()
@@ -481,7 +532,13 @@ if uploaded_file is not None:
                             model_name
                         )
 
-                st.success("Analisis gambar selesai!")
+                st.markdown("""
+<div class="success-wave">
+  <div class="petals"><i>🌸</i><i>✿</i><i>🌼</i><i>❀</i><i>🌸</i></div>
+  <span>✦ ANALISIS BERHASIL! Hasil prediksi AI sudah siap ditampilkan.</span>
+</div>
+""", unsafe_allow_html=True)
+                st.balloons()
 
                 st.divider()
                 st.markdown('<div class="section-heading">✦ Hasil prediksi AI</div>', unsafe_allow_html=True)
