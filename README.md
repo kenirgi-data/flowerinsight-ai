@@ -1,117 +1,201 @@
 # FlowerInsight AI
 
-**FlowerInsight AI: Intelligent Flower Classification Using ResNet50, MobileNetV2, and Grad-CAM**
+**FlowerInsight AI: Klasifikasi 102 Kategori Bunga Menggunakan ResNet50, MobileNetV2, dan Grad-CAM**
 
-FlowerInsight AI adalah proyek klasifikasi gambar berbasis web untuk mengenali kategori bunga menggunakan dataset **Oxford Flowers 102**. Proyek ini dikembangkan untuk memenuhi tugas Ujian Akhir Praktikum/Machine Learning.
+FlowerInsight AI adalah proyek klasifikasi citra berbasis web untuk mengidentifikasi 102 kategori bunga menggunakan dataset **Oxford Flowers 102**. Proyek membandingkan dua arsitektur deep learning, yaitu ResNet50 dan MobileNetV2, serta menyediakan visualisasi Explainable AI (XAI) menggunakan Grad-CAM pada model ResNet50.
 
-## Gambaran Umum Proyek
+## Gambaran Umum
 
 | Komponen | Keterangan |
 |---|---|
 | Nama proyek | FlowerInsight AI |
-| Tema | Alam — Flora dan Keanekaragaman Hayati |
-| Jenis data | Citra/Gambar |
+| Jenis data | Citra/gambar |
 | Dataset | Oxford Flowers 102 |
-| Kelas target | 102 kategori bunga |
-| Model deep learning | ResNet50 dan MobileNetV2 |
-| Metode penjelasan model | Grad-CAM |
-| Kerangka kerja aplikasi web | Flask |
+| Jumlah gambar | 8.189 |
+| Jumlah kelas | 102 kategori bunga |
+| Model | ResNet50 dan MobileNetV2 |
+| Explainable AI | Grad-CAM (ResNet50) |
+| Framework web | Flask |
+| Antarmuka | HTML, CSS, dan JavaScript |
 
-## Tujuan Proyek
+## Tujuan
 
-- Membangun model klasifikasi gambar untuk mengenali 102 kategori bunga.
-- Melatih dan mengevaluasi ResNet50 serta MobileNetV2 dengan pengaturan eksperimen yang konsisten.
-- Membandingkan kinerja kedua model menggunakan metrik klasifikasi yang relevan.
-- Menampilkan penjelasan visual prediksi menggunakan Grad-CAM.
-- Mengembangkan aplikasi web responsif untuk mengunggah gambar dan memperoleh prediksi.
+- Mengembangkan sistem klasifikasi citra untuk 102 kategori bunga.
+- Melatih dan membandingkan ResNet50 dengan MobileNetV2.
+- Mengevaluasi model menggunakan accuracy, macro precision, macro recall, dan macro F1-score.
+- Menampilkan tiga prediksi teratas dari masing-masing model.
+- Menyediakan visualisasi Grad-CAM untuk membantu memahami area citra yang berkontribusi terhadap prediksi ResNet50.
 
 ## Dataset
 
-Proyek ini menggunakan dataset Oxford Flowers 102 yang disediakan oleh Visual Geometry Group (VGG), University of Oxford.
+Dataset yang digunakan adalah **Oxford Flowers 102**, disediakan oleh Visual Geometry Group (VGG), University of Oxford.
 
-- Halaman resmi dataset: https://www.robots.ox.ac.uk/~vgg/data/flowers/102/
+- Halaman resmi: https://www.robots.ox.ac.uk/~vgg/data/flowers/102/
 - Arsip gambar: https://www.robots.ox.ac.uk/~vgg/data/flowers/102/102flowers.tgz
 - Label gambar: https://www.robots.ox.ac.uk/~vgg/data/flowers/102/imagelabels.mat
 - Pembagian data resmi: https://www.robots.ox.ac.uk/~vgg/data/flowers/102/setid.mat
 
-Dataset ini memiliki 102 kategori bunga dan 8.189 gambar. Arsip gambar tidak disertakan di repositori. Unduh data dari sumber resmi dan ikuti petunjuk pada [dataset/README.md](dataset/README.md).
+Dataset berisi 8.189 gambar dalam 102 kategori. Pembagian resmi yang digunakan:
 
-## Struktur Repositori
+| Subset | Jumlah gambar |
+|---|---:|
+| Train | 1.020 |
+| Validation | 1.020 |
+| Test | 6.149 |
+| **Total** | **8.189** |
+
+Pemeriksaan dataset yang dilakukan pada tahap eksplorasi mencatat 8.189 gambar valid, tanpa gambar rusak atau hilang. Dataset tidak disertakan dalam repositori. Unduh dari sumber resmi dan siapkan sesuai struktur yang dibutuhkan skrip proyek.
+
+## Struktur Proyek
 
 ```text
 flowerinsight-ai/
-├── app/                  # Aplikasi Flask
-├── dataset/              # Petunjuk dan dokumentasi dataset
-├── models/               # Berkas model hasil pelatihan
-├── notebooks/            # Eksplorasi, prapemrosesan, dan eksperimen
-├── results/              # Hasil evaluasi dan visualisasi
-├── docs/                 # Dokumentasi proyek
-├── requirements.txt      # Daftar pustaka Python
-├── .gitignore            # Daftar berkas yang diabaikan Git
-└── README.md             # Dokumentasi utama proyek
+├── app/
+│   ├── app.py
+│   ├── templates/
+│   │   └── index.html
+│   └── static/
+│       └── uploads/
+├── dataset/
+│   └── OxfordFlowers102/
+│       ├── jpg/
+│       ├── imagelabels.mat
+│       └── setid.mat
+├── models/
+│   ├── resnet50.keras
+│   └── mobilenetv2.keras
+├── notebooks/
+│   └── 01_eksplorasi_data.ipynb
+├── results/
+├── src/
+│   ├── common.py
+│   ├── 01_eda.py
+│   ├── 02_persiapan_data.py
+│   ├── train_utils.py
+│   ├── 03_latih_resnet50.py
+│   ├── 04_latih_mobilenetv2.py
+│   ├── 05_evaluasi.py
+│   ├── 06_gradcam.py
+│   └── gradcam_utils.py
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-## Instalasi
+Catatan: folder dataset dan model berukuran besar dapat dikelola terpisah dari GitHub. Pastikan berkas dataset dan model tersedia secara lokal sebelum menjalankan aplikasi.
 
-Disarankan menggunakan Python versi 3.10 atau lebih baru.
+## Instalasi dan Menjalankan Aplikasi
 
-1. Salin repositori ini ke komputer:
+1. Clone repositori:
+
    ```bash
    git clone https://github.com/kenirgi-data/flowerinsight-ai.git
    cd flowerinsight-ai
    ```
 
-2. Buat dan aktifkan lingkungan virtual:
+2. Buat virtual environment:
+
    ```bash
    python -m venv .venv
    ```
 
-   Windows:
+3. Aktifkan environment pada Windows PowerShell:
+
    ```powershell
-   .venv\\Scripts\\Activate.ps1
+   .\.venv\Scripts\Activate.ps1
    ```
 
-   macOS/Linux:
+   Jika PowerShell memblokir aktivasi, jalankan Python dan pip melalui interpreter environment secara langsung.
+
+4. Pasang dependensi:
+
    ```bash
-   source .venv/bin/activate
+   python -m pip install -r requirements.txt
    ```
 
-3. Pasang pustaka yang dibutuhkan:
+5. Siapkan dataset Oxford Flowers 102 dan letakkan model terlatih pada folder `models/` dengan nama:
+   - `resnet50.keras`
+   - `mobilenetv2.keras`
+
+6. Jalankan aplikasi Flask dari direktori utama proyek:
+
    ```bash
-   pip install -r requirements.txt
+   python app/app.py
    ```
 
-4. Unduh dan siapkan dataset sesuai petunjuk pada [dataset/README.md](dataset/README.md).
+7. Buka alamat lokal yang ditampilkan Flask pada terminal, biasanya:
 
-Notebook pelatihan dan aplikasi Flask akan ditambahkan seiring proses pengembangan.
+   ```text
+   http://127.0.0.1:5000
+   ```
 
-## Model dan Evaluasi
+Pastikan perintah dijalankan menggunakan environment Python yang telah memiliki TensorFlow dan seluruh dependensi pada `requirements.txt`.
 
-Model yang direncanakan untuk dibandingkan:
+## Model dan Hasil Evaluasi
 
-- **ResNet50** — jaringan saraf konvolusional dalam yang menggunakan koneksi residual.
-- **MobileNetV2** — jaringan saraf konvolusional yang dirancang agar lebih ringan dan efisien saat melakukan prediksi.
+Dua model dilatih dan dievaluasi pada pembagian data proyek yang sama. Berikut hasil evaluasi pada data test yang tercatat dari eksperimen:
 
-Kedua model akan dievaluasi menggunakan pembagian data dan prosedur evaluasi yang sama. Metrik yang direncanakan meliputi akurasi, presisi, recall, macro F1-score, confusion matrix, dan waktu inferensi. Nilai hasil eksperimen sebenarnya akan dicantumkan setelah pelatihan selesai. Pada tahap awal ini belum ada klaim hasil kinerja model.
+| Metrik | ResNet50 | MobileNetV2 |
+|---|---:|---:|
+| Accuracy | **73,95%** | 63,44% |
+| Macro Precision | **72,11%** | 62,39% |
+| Macro Recall | **75,60%** | 64,76% |
+| Macro F1-score | **72,19%** | 61,09% |
 
-## Kecerdasan Buatan yang Dapat Dijelaskan (XAI)
+### Analisis hasil
 
-Grad-CAM direncanakan untuk menampilkan bagian gambar yang berkontribusi terhadap prediksi model. Visualisasi akan ditambahkan setelah model selesai dilatih dan terintegrasi dengan aplikasi.
+Pada eksperimen ini, ResNet50 memperoleh nilai lebih tinggi daripada MobileNetV2 pada keempat metrik evaluasi. Selisih accuracy kedua model sekitar 10,51 poin persentase, sedangkan selisih macro F1-score sekitar 11,10 poin persentase.
+
+Hasil tersebut menunjukkan bahwa ResNet50 memberikan performa klasifikasi yang lebih baik pada pengujian ini. Macro F1-score turut digunakan agar performa rata-rata pada seluruh kelas diperhatikan, bukan hanya kelas dengan jumlah sampel lebih banyak.
+
+Angka di atas merupakan hasil eksperimen pada data test proyek ini, bukan jaminan bahwa performa akan sama pada semua gambar baru.
 
 ## Aplikasi Web
 
-Aplikasi berbasis Flask direncanakan memiliki fitur:
+Aplikasi Flask menyediakan alur penggunaan berikut:
 
-- Unggah gambar dan prediksi kategori bunga.
-- Menampilkan tiga prediksi teratas beserta nilai keyakinannya.
-- Membandingkan hasil ResNet50 dan MobileNetV2.
-- Menampilkan visualisasi Grad-CAM.
-- Menyediakan riwayat prediksi dan visualisasi evaluasi model.
+1. Pengguna mengunggah gambar bunga.
+2. Aplikasi memproses gambar untuk inferensi.
+3. ResNet50 dan MobileNetV2 menghasilkan prediksi kategori.
+4. Dashboard menampilkan tiga prediksi teratas beserta confidence masing-masing model.
+5. Dashboard menampilkan visualisasi Grad-CAM dari ResNet50.
 
-## Hasil Eksperimen
+Aplikasi telah diuji secara lokal menggunakan lebih dari satu gambar masukan. Kedua model menampilkan hasil prediksi dan visualisasi Grad-CAM berhasil dihasilkan pada pengujian yang dilakukan. Pengujian lokal ini tidak sama dengan deployment publik; tautan demo online akan dicantumkan setelah deployment selesai.
 
-Grafik pelatihan, tabel metrik, confusion matrix, dan contoh visualisasi Grad-CAM akan ditambahkan ke folder `results/` setelah eksperimen benar-benar dijalankan.
+## Explainable AI: Grad-CAM
 
-## Sumber Dataset
+Grad-CAM (*Gradient-weighted Class Activation Mapping*) digunakan untuk memvisualisasikan area citra yang berkontribusi terhadap prediksi kelas oleh ResNet50. Area dengan aktivasi lebih tinggi ditampilkan dengan warna hangat seperti merah dan kuning, sedangkan aktivasi lebih rendah ditampilkan dengan warna dingin seperti biru.
 
-Dataset Oxford Flowers 102 disediakan oleh Visual Geometry Group (VGG), University of Oxford. Silakan merujuk halaman resmi dataset dan dokumentasi yang menyertainya untuk informasi serta ketentuan penggunaan.
+Visualisasi ini membantu analisis perilaku model, tetapi tidak dapat dianggap sebagai bukti bahwa model memahami objek seperti manusia. Pada implementasi proyek ini, Grad-CAM diterapkan pada ResNet50.
+
+## Teknologi
+
+- Python
+- TensorFlow / Keras
+- NumPy, Pandas, SciPy
+- scikit-learn
+- Matplotlib dan OpenCV
+- Flask
+- HTML, CSS, dan JavaScript
+
+## Status Proyek
+
+- [x] Eksplorasi dan pemeriksaan dataset
+- [x] Persiapan pembagian data
+- [x] Pelatihan ResNet50
+- [x] Pelatihan MobileNetV2
+- [x] Evaluasi dan perbandingan model
+- [x] Pembuatan Grad-CAM
+- [x] Integrasi prediksi dua model pada aplikasi Flask
+- [x] Pengujian lokal menggunakan gambar masukan
+- [ ] Finalisasi dokumentasi dan bukti hasil
+- [ ] Deployment aplikasi ke layanan hosting
+- [ ] Menambahkan tautan demo publik
+
+## Referensi Dataset
+
+Nilsback, M.-E., & Zisserman, A. (2008). *Automated flower classification over a large number of classes*. Visual Geometry Group, University of Oxford. Dataset: Oxford Flowers 102. https://www.robots.ox.ac.uk/~vgg/data/flowers/102/
+
+---
+
+Proyek ini dikembangkan untuk keperluan pembelajaran dan Ujian Akhir Praktikum.
