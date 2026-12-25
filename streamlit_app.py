@@ -269,15 +269,39 @@ div[data-testid="stMetricValue"]{color:#087342 !important;}
 .welcome-section{color:#eafff1;font-size:1.1rem;font-weight:800;margin:2rem 0 1rem;}
 .welcome-button .stButton>button{min-height:46px;}
 
-/* Performance mode: keep the dark emerald look, reduce expensive continuous effects */
-.stApp{background:radial-gradient(ellipse at 70% 0%,#123b2b 0%,#071a13 48%,#04100c 100%) !important;animation:none !important;background-size:auto !important;}
-.stApp:before,.stApp:after{animation:none !important;filter:none !important;opacity:.12 !important;}
-.ambient-scene,.ambient-orb,.ambient-flower{animation:none !important;filter:none !important;opacity:.12 !important;}
-.hero,.hero:before,.hero:after,.page-hero,.choice-card,.panel,.info-card,.welcome-wrap{animation:none !important;filter:none !important;}
-div[data-testid="stMetric"],div[data-testid="stMetric"]:after{animation:none !important;}
-.stButton>button{animation:none !important;transition:background-color .15s ease,border-color .15s ease !important;}
-[data-testid="stImage"] img{transition:none !important;animation:none !important;}
-[data-testid="stMainBlockContainer"]{scroll-behavior:auto !important;}
+/* Smooth motion system: GPU-friendly transform/opacity only */
+.stApp{background:radial-gradient(ellipse at 70% 0%,#123b2b 0%,#071a13 48%,#04100c 100%) !important;background-size:auto !important;animation:none !important;}
+.stApp:before,.stApp:after{animation:petalFloat 28s ease-in-out infinite alternate !important;filter:none !important;opacity:.20 !important;will-change:transform,opacity;}
+.stApp:after{animation-duration:36s !important;animation-direction:alternate-reverse !important;}
+.ambient-scene,.ambient-orb,.ambient-flower{filter:none !important;will-change:transform,opacity;}
+.ambient-orb.one{animation:orbFloatA 24s ease-in-out infinite alternate !important;}
+.ambient-orb.two{animation:orbFloatB 29s ease-in-out infinite alternate !important;}
+.ambient-orb.three{animation:orbFloatA 32s ease-in-out infinite alternate-reverse !important;}
+.ambient-flower.a{animation:flowerFloatA 25s ease-in-out infinite !important;}
+.ambient-flower.b{animation:flowerFloatB 31s ease-in-out infinite !important;}
+.ambient-flower.c{animation:flowerFloatA 27s ease-in-out infinite reverse !important;}
+.hero{animation:heroEnter .65s ease-out both !important;}
+.hero:before{animation:orbit 48s linear infinite !important;}
+.hero:after{animation:flowerSway 12s ease-in-out infinite !important;}
+.page-hero,.welcome-wrap{animation:fadeUp .5s ease-out both !important;}
+.choice-card,.panel,.info-card{animation:cardAppear .45s ease-out both !important;transition:transform .18s ease-out,border-color .18s ease-out,background-color .18s ease-out !important;}
+.choice-card:hover,.panel:hover,.info-card:hover{transform:translateY(-3px) !important;}
+div[data-testid="stMetric"]{animation:none !important;transition:transform .18s ease-out,border-color .18s ease-out !important;}
+div[data-testid="stMetric"]:after{animation:shine 9s ease-in-out infinite !important;}
+.stButton>button{animation:none !important;transition:transform .16s ease-out,background-color .16s ease-out,border-color .16s ease-out !important;}
+.stButton>button:hover{transform:translateY(-2px) !important;}
+.stButton>button:active{transform:scale(.98) !important;}
+[data-testid="stFileUploader"]{animation:fadeUp .45s ease-out both !important;transition:border-color .18s ease-out,background-color .18s ease-out !important;}
+[data-testid="stImage"] img{animation:imageReveal .45s ease-out both !important;transition:transform .18s ease-out !important;}
+[data-testid="stImage"] img:hover{transform:scale(1.008) !important;}
+div[data-testid="stProgress"]>div>div{animation:none !important;}
+@keyframes orbFloatA{0%,100%{transform:translate3d(0,0,0) scale(1);}50%{transform:translate3d(16px,-18px,0) scale(1.025);}}
+@keyframes orbFloatB{0%,100%{transform:translate3d(0,0,0) scale(1);}50%{transform:translate3d(-18px,14px,0) scale(1.02);}}
+@keyframes flowerFloatA{0%,100%{transform:translate3d(0,0,0) rotate(-4deg);}50%{transform:translate3d(10px,-15px,0) rotate(5deg);}}
+@keyframes flowerFloatB{0%,100%{transform:translate3d(0,0,0) rotate(5deg);}50%{transform:translate3d(-12px,12px,0) rotate(-6deg);}}
+@keyframes petalFloat{0%{transform:translate3d(0,0,0) rotate(0deg);}100%{transform:translate3d(12px,-18px,0) rotate(8deg);}}
+@keyframes cardAppear{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
 </style>
 """, unsafe_allow_html=True)
 st.markdown("""
@@ -591,7 +615,6 @@ if page != "Welcome":
     st.button("← Kembali ke pilihan utama", key="global_back_welcome",
               on_click=navigate_to, args=("Welcome",))
 
-models = load_models()
 
 def render_welcome():
     st.markdown("""
