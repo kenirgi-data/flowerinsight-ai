@@ -32,13 +32,9 @@ st.markdown("""
 }
 .stApp {
   color:var(--ink); font-family:'DM Sans',sans-serif;
-  background:
-    radial-gradient(ellipse at 15% 20%,rgba(142,210,157,.34) 0%,transparent 34%),
-    radial-gradient(ellipse at 82% 30%,rgba(255,213,145,.30) 0%,transparent 32%),
-    radial-gradient(ellipse at 55% 88%,rgba(123,190,157,.26) 0%,transparent 36%),
-    linear-gradient(120deg,#eef8eb,#e8f5ed,#fff7e9,#e9f5eb);
-  background-size:160% 160%;
-  animation:ambientFlow 10s ease-in-out infinite;
+  background:linear-gradient(120deg,#eef8eb,#e8f5ed,#fff7e9,#e9f5eb) !important;
+  background-size:300% 300%;
+  animation:ambientFlow 12s ease-in-out infinite !important;
   position:relative;
 }
 .stApp:before,.stApp:after {
@@ -139,8 +135,66 @@ hr{border-color:rgba(47,91,65,.13);margin:1.9rem 0;}
 @keyframes imageReveal{from{opacity:0;transform:scale(.97);}to{opacity:1;transform:scale(1);}}
 @media(max-width:700px){[data-testid="stMainBlockContainer"]{padding:1rem 1rem 2rem;}.hero{padding:2.2rem 1.45rem;min-height:260px;border-radius:25px;}.hero:after{font-size:150px;}.hero-copy{font-size:.94rem;}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
+
+.ambient-scene {
+  position:fixed; inset:0; width:100vw; height:100vh; overflow:hidden;
+  pointer-events:none; z-index:0; isolation:isolate;
+}
+.ambient-orb {
+  position:absolute; display:block; border-radius:50%; filter:blur(2px);
+  will-change:transform; opacity:.72;
+}
+.ambient-orb.one {
+  width:42vw;height:42vw;min-width:320px;min-height:320px;left:-12vw;top:12vh;
+  background:radial-gradient(circle at 38% 38%,rgba(115,190,132,.34),rgba(164,218,166,.18) 42%,transparent 70%);
+  animation:orbDriftOne 13s ease-in-out infinite alternate;
+}
+.ambient-orb.two {
+  width:46vw;height:46vw;min-width:350px;min-height:350px;right:-14vw;top:25vh;
+  background:radial-gradient(circle at 55% 45%,rgba(244,203,127,.32),rgba(255,226,170,.17) 45%,transparent 70%);
+  animation:orbDriftTwo 17s ease-in-out infinite alternate;
+}
+.ambient-orb.three {
+  width:38vw;height:38vw;min-width:300px;min-height:300px;left:34vw;bottom:-23vh;
+  background:radial-gradient(circle at 50% 50%,rgba(100,174,137,.27),rgba(173,220,180,.13) 48%,transparent 72%);
+  animation:orbDriftThree 15s ease-in-out infinite alternate;
+}
+.ambient-flower {
+  position:absolute;display:block;width:120px;height:120px;opacity:.24;
+  background:
+    radial-gradient(ellipse at 50% 19%,#79ae80 0 15%,transparent 16%),
+    radial-gradient(ellipse at 81% 43%,#79ae80 0 15%,transparent 16%),
+    radial-gradient(ellipse at 68% 78%,#79ae80 0 15%,transparent 16%),
+    radial-gradient(ellipse at 32% 78%,#79ae80 0 15%,transparent 16%),
+    radial-gradient(ellipse at 19% 43%,#79ae80 0 15%,transparent 16%),
+    radial-gradient(circle at 50% 50%,#d8b66d 0 11%,transparent 12%);
+  filter:drop-shadow(0 8px 14px rgba(60,110,70,.10));
+  will-change:transform;
+}
+.ambient-flower.a{left:8%;top:65%;animation:flowerDriftA 21s ease-in-out infinite;}
+.ambient-flower.b{right:9%;top:18%;width:170px;height:170px;opacity:.18;animation:flowerDriftB 26s ease-in-out infinite;}
+.ambient-flower.c{right:30%;bottom:4%;width:95px;height:95px;opacity:.16;animation:flowerDriftC 18s ease-in-out infinite;}
+[data-testid="stAppViewContainer"],[data-testid="stMain"],[data-testid="stMainBlockContainer"]{position:relative;z-index:1;background:transparent !important;}
+[data-testid="stHeader"]{z-index:5;}
+@keyframes orbDriftOne{0%{transform:translate3d(-2vw,-3vh,0) scale(.82);}50%{transform:translate3d(13vw,8vh,0) scale(1.15);}100%{transform:translate3d(5vw,18vh,0) scale(.95);}}
+@keyframes orbDriftTwo{0%{transform:translate3d(3vw,-8vh,0) scale(1.08);}50%{transform:translate3d(-13vw,12vh,0) scale(.82);}100%{transform:translate3d(-5vw,-5vh,0) scale(1.2);}}
+@keyframes orbDriftThree{0%{transform:translate3d(-8vw,4vh,0) scale(.9);}50%{transform:translate3d(8vw,-10vh,0) scale(1.18);}100%{transform:translate3d(2vw,2vh,0) scale(.84);}}
+@keyframes flowerDriftA{0%,100%{transform:translate3d(0,0,0) rotate(0) scale(.85);}50%{transform:translate3d(90px,-85px,0) rotate(150deg) scale(1.25);}}
+@keyframes flowerDriftB{0%,100%{transform:translate3d(0,0,0) rotate(0) scale(1);}50%{transform:translate3d(-110px,100px,0) rotate(-170deg) scale(.8);}}
+@keyframes flowerDriftC{0%,100%{transform:translate3d(0,0,0) rotate(0);}50%{transform:translate3d(60px,-110px,0) rotate(190deg);}}
 </style>
 """, unsafe_allow_html=True)
+st.markdown("""
+<div class="ambient-scene" aria-hidden="true">
+  <span class="ambient-orb one"></span>
+  <span class="ambient-orb two"></span>
+  <span class="ambient-orb three"></span>
+  <span class="ambient-flower a"></span>
+  <span class="ambient-flower b"></span>
+  <span class="ambient-flower c"></span>
+</div>
+""", unsafe_allow_html=True)
+
 
 HF_MODEL_REPO = "Kenirgi/flowerinsight-models"
 IMG_SIZE = (224, 224)
