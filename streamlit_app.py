@@ -202,6 +202,53 @@ hr{border-color:rgba(47,91,65,.13);margin:1.9rem 0;}
 @keyframes ripple{0%{width:20px;height:20px;opacity:.85;}100%{width:650px;height:650px;opacity:0;}}
 @keyframes successPop{0%{opacity:0;transform:translateY(14px) scale(.97);}100%{opacity:1;transform:translateY(0) scale(1);}}
 @keyframes petalFall{0%{opacity:0;transform:translateY(-5px) rotate(0deg);}15%{opacity:1;}100%{opacity:0;transform:translateY(240px) rotate(280deg);}}
+
+/* FINAL LOOK — lush emerald garden with a soft botanical glass panel */
+.stApp{
+ background:linear-gradient(125deg,#087443 0%,#16a05d 24%,#b8e8b9 48%,#f4f4d8 68%,#087443 100%) !important;
+ background-size:300% 300% !important;
+ animation:ambientFlow 18s ease-in-out infinite !important;
+}
+[data-testid="stAppViewContainer"],[data-testid="stMain"]{background:transparent !important;}
+[data-testid="stMainBlockContainer"]{
+ max-width:1260px !important;margin:1.6rem auto 2.6rem !important;
+ padding:2.3rem 2.7rem 3.2rem !important;border-radius:34px !important;
+ background:linear-gradient(135deg,rgba(244,255,241,.94),rgba(226,250,229,.88)) !important;
+ border:1px solid rgba(255,255,255,.72) !important;
+ box-shadow:0 28px 85px rgba(0,54,31,.24),inset 0 1px 0 rgba(255,255,255,.85) !important;
+ backdrop-filter:blur(22px) saturate(1.25) !important;
+}
+[data-testid="stHeader"]{background:rgba(229,255,235,.76) !important;backdrop-filter:blur(18px) !important;}
+.hero{
+ background:linear-gradient(115deg,#064b32 0%,#087b48 38%,#19a65d 72%,#087346 100%) !important;
+ box-shadow:0 25px 65px rgba(0,76,43,.28),inset 0 1px 0 rgba(255,255,255,.24) !important;
+}
+.hero:after{content:"✿  ❀" !important;right:4% !important;bottom:-48px !important;color:rgba(255,236,246,.22) !important;text-shadow:0 0 35px rgba(255,255,255,.16);}
+.section-heading{color:#075b39 !important;}
+div[data-testid="stMetric"]{background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(222,249,226,.94)) !important;border:1px solid rgba(81,160,100,.22) !important;box-shadow:0 14px 35px rgba(20,91,49,.10) !important;}
+div[data-testid="stMetricValue"]{color:#087342 !important;}
+[data-testid="stFileUploader"]{background:rgba(255,255,255,.88) !important;}
+.stButton>button{background:linear-gradient(110deg,#087044,#13a45b,#79c96e) !important;color:#fff !important;border:1px solid rgba(255,255,255,.28) !important;box-shadow:0 10px 26px rgba(5,105,55,.24) !important;}
+.stButton>button:hover{background:linear-gradient(110deg,#075d3a,#16a45c,#a0d979) !important;box-shadow:0 17px 34px rgba(5,105,55,.32) !important;}
+.ambient-orb.one{background:radial-gradient(circle at 38% 38%,rgba(255,255,255,.46),rgba(170,255,185,.24) 42%,transparent 72%) !important;}
+.ambient-orb.two{background:radial-gradient(circle at 55% 45%,rgba(255,225,158,.42),rgba(255,245,196,.20) 45%,transparent 72%) !important;}
+.ambient-flower{
+ opacity:.62 !important;
+ background:
+  radial-gradient(ellipse at 50% 19%,#fff0f5 0 15%,transparent 16%),
+  radial-gradient(ellipse at 81% 43%,#ffb8d0 0 15%,transparent 16%),
+  radial-gradient(ellipse at 68% 78%,#fff0f5 0 15%,transparent 16%),
+  radial-gradient(ellipse at 32% 78%,#ffb8d0 0 15%,transparent 16%),
+  radial-gradient(ellipse at 19% 43%,#fff0f5 0 15%,transparent 16%),
+  radial-gradient(circle at 50% 50%,#f6ce62 0 11%,transparent 12%) !important;
+ filter:drop-shadow(0 10px 18px rgba(62,104,50,.16)) !important;
+}
+.ambient-flower.b{opacity:.42 !important;}.ambient-flower.c{opacity:.48 !important;}
+.info-card{background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(224,250,228,.96)) !important;border:1px solid rgba(80,160,98,.30) !important;box-shadow:0 15px 34px rgba(17,100,54,.13) !important;}
+.model-menu{background:linear-gradient(110deg,#075b38,#0e9a55,#54b96c) !important;box-shadow:0 15px 35px rgba(5,100,53,.20) !important;}
+.success-wave{background:linear-gradient(110deg,#087344,#18a65d,#75c96e) !important;}
+.footer-note{color:#527a60 !important;}
+@media(max-width:700px){[data-testid="stMainBlockContainer"]{margin:.5rem .4rem 1rem !important;padding:1.2rem !important;border-radius:22px !important;}}
 </style>
 """, unsafe_allow_html=True)
 st.markdown("""
